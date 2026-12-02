@@ -1,0 +1,147 @@
+Day 1 Progress Report
+Completed
+*Linux
+Commands, logs, disk and memory
+*Networking
+DNS, IP, ping, curl
+
+*Mock interview
+10 questions and answer practice
+
+Part 1 — Linux commands you practised
+Command	    Purpose	Example
+pwd	        Show current directory	pwd
+ls -l	    List files with permissions	ls -l
+chmod 755	Set file permissions	chmod 755 script.sh
+df -h	    Show filesystem space	df -h
+du -sh	    Show a file/directory's total disk usage	du -sh folder/
+free -h	    Show memory usage	free -h
+top	        Monitor processes and resource usage	top
+uptime	    Show uptime and load averages	uptime
+head -n 2	Show the first two lines	head -n 2 app.log
+tail -n 2	Show the last two lines	tail -n 2 app.log
+tail -f	    Follow new log entries	tail -f app.log
+grep      	Search text in files	grep "ERROR" app.log
+grep -n	    Search text and display line numbers	grep -n "Database" app.log
+wc	        Count lines, words, and bytes	wc app.log
+
+Important Linux concepts
+File permissions: You practised changing script.sh from permission mode 644 to 755.
+- 644: Owner can read/write; group and others can read.
+- 755: Owner can read/write/execute; group and others can read/execute.
+
+Disk usage:
+- df -h shows space usage for filesystems.
+- du -sh shows the total space used by a specified file or directory.
+
+Troubleshooting a slow server: Your approach was to check disk space, memory, CPU/processes, and system load, then investigate the root cause.
+
+Part 2 — Networking practice
+Command/concept	            What it tells you
+ping -c 4 google.com	    Tests connectivity and packet loss
+curl -I https://google.com	Checks HTTP response headers
+getent hosts google.com	    Resolves a hostname using the   system's configured name services
+ip addr	                    Displays network interfaces and IP addresses
+IPv4	                    Uses 32-bit addresses
+IPv6	                    Uses 128-bit addresses
+DNS	                        Resolves domain names to IP addresses and may provide other DNS records
+
+
+
+Part 3 — Your 10 mock interview questions and answers
+These are polished versions of the answers you practised. They preserve your original ideas while improving grammar and technical precision.
+
+1. Tell me about yourself.
+Answer:
+Hello, sir. My name is Nashik Mandade, and I am from Nagpur, Maharashtra. I completed my bachelor's degree in Computer Engineering from Rashtrasant Tukadoji Maharaj Nagpur University in 2026.
+Currently, I am working as a DevOps Engineer Intern at Hisan Lab in Pune, where I have been gaining practical experience for the last six months.
+My technical skills include Linux, AWS, Docker, Jenkins, Kubernetes, and scripting. I am interested in automation, CI/CD pipelines, cloud infrastructure, and application deployment.
+My goal is to improve my technical skills and grow as a DevOps Engineer. Thank you for giving me this opportunity to introduce myself.
+
+
+2. What is the difference between df -h and du -sh?
+Answer:
+- df -h shows the total, used, and available space on filesystems in a human-readable format.
+- du -sh shows the total disk space used by a specific file or directory.
+Example:
+df -h
+du -sh ~/devops-practice
+Interview point: Use df -h to check filesystem capacity and du -sh to check the size of a directory.
+
+3. How do you troubleshoot a slow Linux server?
+Answer:
+“I would check CPU usage, memory usage, disk space, system load, and application logs to identify the root cause.”
+Useful commands:
+- top — checks running processes and CPU/memory usage.
+- free -h — checks memory usage.
+- df -h — checks filesystem space.
+- uptime — shows how long the system has been running and its load averages.
+Interview point: I would identify the cause before making changes and verify that the issue is resolved.
+
+4. What is the difference between git fetch and git pull?
+Answer:
+- git fetch downloads updates from a remote repository without integrating them into the current branch.
+- git pull fetches updates and then integrates them into the current branch, usually through a merge or rebase depending on configuration.
+Example:
+git fetch origin
+git pull origin main
+Interview point: fetch lets me review remote changes before integrating them; pull performs the fetch and integration steps.
+
+5. What is the difference between a Docker image and a Docker container?
+Answer:
+- A Docker image is a template containing the application and its required dependencies.
+- A Docker container is a running or stopped instance created from an image.
+Example:
+docker build -t myapp .
+docker run myapp
+The first command builds an image, and the second creates and starts a container from it.
+Interview point: An image is the template; a container is the instance.
+
+6. What is CI/CD, and how does Jenkins help?
+Answer:
+CI stands for Continuous Integration. It means developers integrate their code changes into a shared repository, where automated builds and tests can run.
+CD stands for Continuous Delivery or Continuous Deployment. Continuous Delivery prepares software for release, while Continuous Deployment automatically releases successful changes to production.
+Jenkins is an automation server that can run pipelines when code changes are pushed to a repository.”
+Example workflow:
+1. Developer pushes code to GitHub.
+2. Jenkins checks out the code.
+3. Jenkins builds the application.
+4. Automated tests run.
+5. A Docker image is built if required.
+6. The application is deployed.
+7. The deployment is verified.
+Interview point: Continuous Delivery prepares changes for release, while Continuous Deployment automatically releases changes that pass the required checks.
+
+7. What is the difference between an AWS Security Group and a Network ACL (NACL)?
+Answer:
+- Security Group: security group is nothing but firewall rules which control traffic for your instance, it works on instance level, it is stateful, and supports allow rules only.
+- Network ACL: NACL is an optional security layer for your VPC subnet, it works on subnet level, it is stateless, and supports both allow and deny rules.
+Interview point: Security Groups are stateful, so response traffic for an allowed connection is automatically permitted. NACLs are stateless, so inbound and outbound rules must account for traffic in both directions.
+
+
+8. What is the difference between a Kubernetes Pod and a Deployment?
+Answer:
+- A Pod is the smallest deployable unit in Kubernetes. It contains one or more containers that share networking and can share storage.
+- A Deployment manages application Pods through ReplicaSets and helps maintain the desired number of replicas. It also supports rolling updates and rollbacks.
+Interview point: A Pod runs the containers, while a Deployment manages the desired state and lifecycle of the Pods.
+
+
+9. What is the difference between AWS EC2 and Amazon S3?
+Answer:
+- Amazon EC2 (Elastic Compute Cloud) provides virtual servers for running applications.
+- Amazon S3 (Simple Storage Service) provides object storage for files, backups, logs, images, and other data.
+Example:
+- EC2 — hosting a web application.
+- S3 — storing application backups or uploaded images.
+Interview point: EC2 is primarily for compute; S3 is for object storage.
+
+10. How would you troubleshoot a failed Jenkins deployment?
+Answer:
+“I would first open the Jenkins console output and identify the exact stage and error message. Then I would check credentials, permissions, configuration, connectivity, and application logs as relevant. After fixing the root cause, I would rerun the pipeline and verify that the application is healthy.”
+Useful checks:
+- Review Jenkins console logs.
+- Verify credentials and permissions.
+- Check build and deployment configuration.
+- Confirm that the target server or service is reachable.
+- Verify application health after deployment.
+Interview point: I would not simply rerun the pipeline repeatedly. I would identify and fix the root cause first.
