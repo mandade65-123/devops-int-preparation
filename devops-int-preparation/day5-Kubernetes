@@ -1,0 +1,717 @@
+# Kubernetes – Complete DevOps Interview Questions & Answers
+# PART 1 – KUBERNETES FUNDAMENTALS
+
+## Q1. What is Kubernetes?
+**Answer:**  
+Kubernetes is an open-source container orchestration platform used to automate the deployment, scaling, and management of containerized applications.
+
+## Q2. Why do we use Kubernetes?
+**Answer:**  
+We use Kubernetes to:
+- Deploy containerized applications.
+- Scale applications automatically.
+- Manage containers.
+- Provide high availability.
+- Perform rolling updates and rollbacks.
+- Recover failed containers.
+
+## Q3. What is Container Orchestration?
+**Answer:**  
+Container orchestration is the process of automatically managing containers, including deployment, scaling, networking, and recovery.
+
+## Q4. What is a Kubernetes Cluster?
+**Answer:**  
+A Kubernetes Cluster is a group of machines called Nodes that work together to run containerized applications.
+It contains:
+- Control Plane
+- Worker Nodes
+
+## Q5. What is a Node?
+**Answer:**  
+A Node is a physical or virtual machine in a Kubernetes cluster where applications run.
+There are two main types:
+1. Control Plane Node
+2. Worker Node
+
+## Q6. What is a Pod?
+**Answer:**  
+A Pod is the smallest deployable unit in Kubernetes. It contains one or more containers that share networking and storage resources.
+
+## Q7. Can a Pod contain multiple containers?
+**Answer:**  
+Yes. A Pod can contain multiple closely related containers that share the same network namespace and can share storage volumes.
+
+## Q8. What is the difference between Docker and Kubernetes?
+**Answer:**
+| Docker | Kubernetes |
+|---|---|
+| Container platform | Container orchestration platform |
+| Builds and runs containers | Manages containerized applications |
+| Works with individual containers | Manages workloads across a cluster |
+| Provides container tools | Provides scaling, scheduling and recovery |
+
+## Q9. What is Container Runtime?
+**Answer:**  
+A Container Runtime is the software responsible for running containers. Kubernetes commonly uses containerd or CRI-O.
+
+## Q10. What is a Namespace in Kubernetes?
+**Answer:**  
+A Namespace is used to logically separate resources inside a Kubernetes cluster.
+Example:
+- Development
+- Testing
+- Production
+
+---
+
+# PART 2 – KUBERNETES ARCHITECTURE
+## Q11. Explain Kubernetes Architecture.
+**Answer:**  
+Kubernetes architecture consists of two main parts:
+1. Control Plane
+2. Worker Nodes
+The Control Plane manages the cluster and makes decisions. Worker Nodes run application workloads inside Pods.
+
+## Q12. What are the main Control Plane components?
+**Answer:**
+1. **API Server:** Entry point for Kubernetes API requests.
+2. **etcd:** Stores cluster configuration and state.
+3. **Scheduler:** Selects a suitable Node for new Pods.
+4. **Controller Manager:** Runs controllers that maintain the desired cluster state.
+5. **Cloud Controller Manager:** Integrates Kubernetes with supported cloud-provider services.
+
+## Q13. What is kube-apiserver?
+**Answer:**  
+The API Server is the main communication point of Kubernetes. All components communicate with the cluster through the Kubernetes API.
+
+## Q14. What is etcd?
+**Answer:**  
+etcd is a distributed key-value store used by Kubernetes to store cluster configuration and state.
+
+## Q15. What is kube-scheduler?
+**Answer:**  
+The Scheduler selects a suitable Worker Node for newly created Pods based on resource availability, constraints, and scheduling rules.
+
+## Q16. What is Controller Manager?
+**Answer:**  
+Controller Manager runs controllers that continuously monitor the cluster and help maintain the desired state.
+
+## Q17. What are Worker Node components?
+**Answer:**
+1. **Kubelet:** Ensures assigned Pods are running on the Node.
+2. **Kube-proxy:** Implements Service networking rules where the selected network implementation uses it.
+3. **Container Runtime:** Runs containers.
+
+## Q18. What is Kubelet?
+**Answer:**  
+Kubelet is an agent running on each Worker Node. It communicates with the API Server and ensures that the Pods assigned to that Node are running as expected.
+
+## Q19. What is Kube-proxy?
+**Answer:**  
+Kube-proxy maintains network rules that enable Kubernetes Services to route traffic to the appropriate Pods. Some cluster networking implementations replace this functionality.
+
+## Q20. Explain the working flow of Kubernetes.
+**Answer:**
+1. User creates a Deployment YAML file.
+2. User applies it using `kubectl`.
+3. API Server validates the request.
+4. The desired state is stored in etcd.
+5. Scheduler selects a suitable Node.
+6. Kubelet receives the Pod assignment.
+7. Container Runtime starts the containers.
+8. Controllers continuously monitor the actual state.
+
+---
+
+# PART 3 – KUBERNETES WORKLOADS
+
+## Q21. What is a Deployment?
+**Answer:**  
+A Deployment manages ReplicaSets and provides declarative updates for Pods. It helps maintain the required number of application replicas.
+
+## Q22. What is a ReplicaSet?
+**Answer:**  
+A ReplicaSet ensures that a specified number of identical Pods are running at all times.
+
+## Q23. What is the difference between Pod and Deployment?
+**Answer:**
+| Pod | Deployment |
+|---|---|
+| Smallest deployable unit | Manages application replicas |
+| Runs containers | Manages ReplicaSets and Pods |
+| Does not provide rollout management itself | Supports updates and rollbacks |
+
+## Q24. What is Replication in Kubernetes?
+**Answer:**  
+Replication means running multiple instances of an application to improve availability and handle traffic.
+
+## Q25. What is a StatefulSet?
+**Answer:**  
+A StatefulSet manages stateful applications that need stable identities, predictable Pod names, and persistent storage.
+Example: Database applications.
+
+## Q26. What is a DaemonSet?
+**Answer:**  
+A DaemonSet ensures that a copy of a Pod runs on each eligible Node.
+Example: Log collection or monitoring agents.
+
+## Q27. What is a Job?
+**Answer:**  
+A Job runs Pods that perform a task and complete successfully.
+Example: Database migration or one-time data processing.
+
+## Q28. What is a CronJob?
+**Answer:**  
+A CronJob runs Jobs on a scheduled basis.
+Example: Daily database backup.
+
+---
+
+# PART 4 – KUBERNETES SERVICES AND NETWORKING
+
+## Q29. What is a Service in Kubernetes?
+**Answer:**  
+A Service provides a stable network endpoint to access a group of Pods. It helps route traffic to Pods selected by labels.
+
+## Q30. What are the types of Kubernetes Services?
+**Answer:**
+1. **ClusterIP:** Exposes the Service inside the cluster.
+2. **NodePort:** Exposes the Service on a port on each Node.
+3. **LoadBalancer:** Integrates with a supported external load balancer.
+4. **ExternalName:** Maps a Service to an external DNS name.
+
+## Q31. What is ClusterIP?
+**Answer:**  
+ClusterIP is the default Service type. It provides an internal IP address that can be accessed from within the cluster.
+
+## Q32. What is NodePort?
+**Answer:**  
+NodePort exposes a Service on a port across the cluster's Nodes, allowing access through a Node IP and the assigned NodePort.
+
+## Q33. What is LoadBalancer Service?
+**Answer:**  
+LoadBalancer exposes an application externally using a load balancer provided by a supported cloud provider or infrastructure integration.
+
+## Q34. What is Ingress?
+**Answer:**  
+Ingress manages external HTTP and HTTPS access to Services inside a Kubernetes cluster. It supports routing based on hostnames and paths and requires an Ingress Controller to implement it.
+
+## Q35. What is the difference between Service and Ingress?
+**Answer:**
+| Service | Ingress |
+|---|---|
+| Provides stable access to Pods | Manages HTTP/HTTPS routing |
+| Can be internal or externally exposed | Routes external web traffic |
+| Uses types like ClusterIP and NodePort | Uses host and path rules |
+
+## Q36. What is CoreDNS?
+**Answer:**  
+CoreDNS provides DNS-based service discovery inside Kubernetes. It allows applications to locate Services using DNS names.
+
+## Q37. What is CNI?
+**Answer:**  
+CNI stands for Container Network Interface. It is a specification and plugin ecosystem used to configure container networking in Kubernetes.
+
+---
+
+# PART 5 – CONFIGURATION AND STORAGE
+
+## Q38. What is ConfigMap?
+**Answer:**  
+ConfigMap stores non-sensitive configuration data separately from application container images.
+Example: Application settings or configuration values.
+
+## Q39. What is Secret?
+**Answer:**  
+Secret stores sensitive information such as passwords, tokens, and certificates. Access should be restricted, and encryption at rest should be configured where required.
+
+## Q40. What is the difference between ConfigMap and Secret?
+**Answer:**
+| ConfigMap | Secret |
+|---|---|
+| Stores non-sensitive configuration | Stores sensitive configuration |
+| Not intended for confidential data | Intended for confidential data |
+| Can be injected as environment variables or files | Can be injected as environment variables or files |
+
+## Q41. What is PersistentVolume (PV)?
+**Answer:**  
+PersistentVolume is a storage resource available in a Kubernetes cluster. It provides storage independently of a Pod's lifecycle.
+
+## Q42. What is PersistentVolumeClaim (PVC)?
+**Answer:**  
+PersistentVolumeClaim is a request for storage made by a user or application. Kubernetes binds it to a suitable PersistentVolume.
+
+## Q43. What is StorageClass?
+**Answer:**  
+StorageClass defines storage types and provisioning settings. It can enable dynamic creation of PersistentVolumes.
+
+## Q44. What is the difference between PV and PVC?
+**Answer:**
+
+| PV | PVC |
+|---|---|
+| Storage resource | Storage request |
+| Represents available storage | Requests required storage |
+| Cluster resource | Usually namespace-scoped |
+
+---
+
+# PART 6 – SCALING AND APPLICATION HEALTH
+
+## Q45. What is Horizontal Pod Autoscaler (HPA)?
+**Answer:**  
+HPA automatically increases or decreases the number of Pod replicas based on metrics such as CPU and memory utilization, when configured.
+
+## Q46. What is Vertical Pod Autoscaler (VPA)?
+**Answer:**  
+VPA adjusts CPU and memory resource requests and can also adjust limits according to observed workload requirements.
+
+## Q47. What is Cluster Autoscaler?
+**Answer:**  
+Cluster Autoscaler adjusts the number of cluster Nodes when Pods cannot be scheduled due to insufficient resources or when Nodes are underutilized, depending on its configuration.
+
+## Q48. What is a Liveness Probe?
+**Answer:**  
+A Liveness Probe checks whether a container is still healthy. If it repeatedly fails, Kubernetes can restart the container.
+
+## Q49. What is a Readiness Probe?
+**Answer:**  
+A Readiness Probe checks whether an application is ready to receive traffic. If it fails, the Pod is removed from the matching Service endpoints.
+
+## Q50. What is a Startup Probe?
+**Answer:**  
+A Startup Probe checks whether an application has started successfully. It is useful for applications that take a long time to start.
+
+## Q51. What is the difference between Liveness and Readiness Probe?
+**Answer:**
+| Liveness Probe | Readiness Probe |
+|---|---|
+| Checks whether the container should be restarted | Checks whether the Pod can receive traffic |
+| Failure can trigger restart | Failure removes Pod from Service endpoints |
+| Detects unhealthy application processes | Detects application unavailability |
+
+---
+
+# PART 7 – KUBERNETES YAML AND PRACTICAL COMMANDS
+
+## Q52. What is a YAML file in Kubernetes?
+**Answer:**  
+A YAML file is used to define Kubernetes resources such as Pods, Deployments, Services, ConfigMaps, and Secrets.
+
+## Q53. Write a basic Pod YAML file.
+**Answer:**
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+      ports:
+        - containerPort: 80
+```
+
+## Q54. Write a basic Deployment YAML file.
+
+**Answer:**
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+```
+
+## Q55. Write a basic Service YAML file.
+**Answer:**
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+spec:
+  type: ClusterIP
+  selector:
+    app: nginx
+  ports:
+    - port: 80
+      targetPort: 80
+```
+
+## Q56. What is kubectl?
+**Answer:**  
+Kubectl is the command-line tool used to communicate with the Kubernetes API Server and manage cluster resources.
+
+## Q57. How do you check Nodes?
+**Answer:**
+```bash
+kubectl get nodes
+```
+
+## Q58. How do you check Pods?
+**Answer:**
+
+```bash
+kubectl get pods
+```
+
+## Q59. How do you check all resources in a namespace?
+**Answer:**
+```bash
+kubectl get all -n default
+```
+
+## Q60. How do you create a Deployment?
+**Answer:**
+```bash
+kubectl create deployment nginx --image=nginx
+```
+
+## Q61. How do you apply a YAML file?
+**Answer:**
+```bash
+kubectl apply -f deployment.yaml
+```
+
+## Q62. How do you describe a Pod?
+**Answer:**
+```bash
+kubectl describe pod <pod-name>
+```
+
+## Q63. How do you check Pod logs?
+**Answer:**
+```bash
+kubectl logs <pod-name>
+```
+
+## Q64. How do you access a container inside a Pod?
+**Answer:**
+```bash
+kubectl exec -it <pod-name> -- sh
+```
+For a Pod with multiple containers, specify the container using `-c`.
+
+## Q65. How do you scale a Deployment?
+**Answer:**
+```bash
+kubectl scale deployment nginx-deployment --replicas=5
+```
+
+## Q66. How do you check Deployment status?
+**Answer:**
+```bash
+kubectl get deployments
+kubectl rollout status deployment/nginx-deployment
+```
+
+## Q67. How do you update a Deployment image?
+**Answer:**
+```bash
+kubectl set image deployment/nginx-deployment nginx=nginx:1.27
+```
+
+## Q68. How do you rollback a Deployment?
+**Answer:**
+```bash
+kubectl rollout undo deployment/nginx-deployment
+```
+
+## Q69. How do you check rollout history?
+**Answer:**
+
+```bash
+kubectl rollout history deployment/nginx-deployment
+```
+
+## Q70. How do you check namespaces?
+**Answer:**
+```bash
+kubectl get namespaces
+```
+
+## Q71. How do you create a namespace?
+**Answer:**
+```bash
+kubectl create namespace dev
+```
+
+---
+
+# PART 8 – IMPORTANT KUBERNETES DIFFERENCES
+
+| Topic | Difference |
+|---|---|
+| Pod vs Deployment | Workload unit vs Pod manager |
+| Deployment vs StatefulSet | Stateless-style rollout vs stable identity and storage |
+| Deployment vs DaemonSet | Desired replicas vs Pod on each eligible Node |
+| ConfigMap vs Secret | Non-sensitive vs sensitive configuration |
+| PV vs PVC | Storage resource vs storage request |
+| ClusterIP vs NodePort | Internal access vs Node-level port |
+| Service vs Ingress | Stable Service endpoint vs HTTP/HTTPS routing |
+| Liveness vs Readiness | Restart health vs traffic readiness |
+| HPA vs VPA | Pod replica count vs resource sizing |
+| Control Plane vs Worker Node | Manages cluster vs runs workloads |
+
+---
+
+# PART 9 – SCENARIO-BASED INTERVIEW QUESTIONS
+
+## Q72. Your Pod is stuck in Pending state. How will you troubleshoot?
+**Answer:**  
+First, I will check the Pod status using `kubectl get pods`. Then I will describe the Pod and check Events. I will verify Node availability, CPU and memory resources, scheduling constraints, and PersistentVolumeClaim status.
+Commands:
+```bash
+kubectl get pods
+kubectl describe pod <pod-name>
+kubectl get nodes
+kubectl get pvc
+```
+
+## Q73. Your Pod is in CrashLoopBackOff state. What will you do?
+**Answer:**  
+First, I will check the Pod logs and describe the Pod. I will investigate application errors, startup commands, environment variables, missing dependencies, and failed health probes. Then I will fix the root cause.
+Commands:
+```bash
+kubectl logs <pod-name> --previous
+kubectl describe pod <pod-name>
+kubectl get pods
+```
+
+## Q74. Your Pod is showing ImagePullBackOff. How will you troubleshoot?
+**Answer:**  
+I will check the image name, image tag, registry access, and image pull credentials. I will also check the Pod events to identify the exact error.
+Commands:
+```bash
+kubectl describe pod <pod-name>
+kubectl get pods
+```
+
+## Q75. Your application is running, but the Service is not accessible. What will you check?
+**Answer:**  
+I will verify the Service selector, Pod labels, target port, and Service endpoints. I will also check whether the application is listening on the expected port.
+Commands:
+```bash
+kubectl get svc
+kubectl describe svc <service-name>
+kubectl get endpoints <service-name>
+kubectl get pods --show-labels
+```
+
+## Q76. Your application is running in one Pod, but it is not receiving traffic. What will you check?
+**Answer:**  
+I will check the Pod readiness status, readiness probe, Service selector, and endpoints. If the Pod is not Ready, it may not receive Service traffic.
+
+## Q77. One Worker Node becomes NotReady. What will you do?
+**Answer:**  
+I will check Node status and events. Then I will investigate kubelet health, network connectivity, resource pressure, and the container runtime. I will also check the impact on application Pods and cluster capacity.
+Commands:
+```bash
+kubectl get nodes
+kubectl describe node <node-name>
+kubectl get pods -o wide
+```
+
+## Q78. Your application is receiving high traffic. How will you scale it?
+**Answer:**  
+I can increase the Deployment replica count manually or configure HPA to scale Pods based on metrics. If the cluster does not have enough capacity, I will also check Node scaling.
+Commands:
+```bash
+kubectl scale deployment nginx-deployment --replicas=5
+kubectl get hpa
+```
+
+## Q79. Your application deployment has failed after a new release. What will you do?
+**Answer:**  
+First, I will check the Deployment status, Pod events, and application logs. If the new version is causing the issue, I will roll back to the previous stable version and investigate the root cause.
+Commands:
+```bash
+kubectl rollout status deployment/nginx-deployment
+kubectl rollout history deployment/nginx-deployment
+kubectl rollout undo deployment/nginx-deployment
+```
+
+## Q80. Your application is restarting frequently. How will you troubleshoot?
+**Answer:**  
+I will check restart counts, current and previous logs, resource limits, and liveness probe configuration. I will also investigate application crashes and memory-related issues.
+Commands:
+```bash
+kubectl get pods
+kubectl describe pod <pod-name>
+kubectl logs <pod-name> --previous
+kubectl top pod
+```
+
+## Q81. Your application needs a password. How will you provide it securely?
+**Answer:**  
+I will store the password in a Kubernetes Secret and provide it to the application using an environment variable or mounted file. I will restrict access using RBAC and enable encryption at rest where appropriate.
+
+## Q82. Your application needs persistent database storage. What will you use?
+**Answer:**  
+I will use a PersistentVolumeClaim to request storage. Kubernetes can bind it to an available PersistentVolume or provision storage dynamically through a StorageClass.
+
+## Q83. Your application takes a long time to start and gets restarted. How will you fix it?
+**Answer:**  
+I will check whether the liveness probe is starting too early. I can configure a Startup Probe with an appropriate initial delay and failure threshold so Kubernetes gives the application enough time to start.
+
+## Q84. How will you deploy a new application version without downtime?
+**Answer:**  
+I will use a Deployment with an appropriate rolling update strategy. I will configure readiness probes and verify the new Pods before they receive traffic. I will keep rollback available if the new version fails.
+
+## Q85. Two applications need to communicate inside the cluster. How will you configure it?
+**Answer:**  
+I will expose the application using a Kubernetes Service. The other application can communicate with it using the Service DNS name and port.
+
+## Q86. A Pod cannot access another Pod. What will you check?
+**Answer:**  
+I will check Pod status, network configuration, Service DNS resolution, NetworkPolicies, and CNI health. I will also verify that the destination application is listening on the expected port.
+
+---
+
+# PART 10 – KUBERNETES QUICK REVISION
+
+## Important Components
+
+| Component | Purpose |
+|---|---|
+| API Server | Handles Kubernetes API requests |
+| etcd | Stores cluster state |
+| Scheduler | Selects Nodes for Pods |
+| Controller Manager | Maintains desired state |
+| Kubelet | Manages Pods on a Node |
+| Kube-proxy | Implements Service networking rules |
+| Container Runtime | Runs containers |
+| CoreDNS | Provides cluster DNS |
+
+## Important Commands
+
+| Command | Purpose |
+|---|---|
+| `kubectl get nodes` | List Nodes |
+| `kubectl get pods` | List Pods |
+| `kubectl get deployments` | List Deployments |
+| `kubectl get svc` | List Services |
+| `kubectl get namespaces` | List Namespaces |
+| `kubectl describe pod NAME` | Inspect Pod details |
+| `kubectl logs NAME` | View Pod logs |
+| `kubectl apply -f file.yaml` | Apply configuration |
+| `kubectl delete -f file.yaml` | Delete resources from file |
+| `kubectl scale deployment NAME --replicas=3` | Scale Deployment |
+| `kubectl rollout status deployment/NAME` | Check rollout |
+| `kubectl rollout undo deployment/NAME` | Roll back Deployment |
+| `kubectl get pods -o wide` | Show Pod Node and IP details |
+| `kubectl top pods` | Show Pod resource usage |
+| `kubectl top nodes` | Show Node resource usage |
+
+---
+
+# PART 11 – DAY-WISE KUBERNETES SYLLABUS SUMMARY
+
+## Topic 1: Kubernetes Fundamentals
+- Kubernetes definition and benefits
+- Container orchestration
+- Cluster, Node, Pod
+- Docker vs Kubernetes
+- Namespaces
+
+## Topic 2: Kubernetes Architecture
+- Control Plane
+- Worker Node
+- API Server
+- etcd
+- Scheduler
+- Controller Manager
+- Kubelet
+- Kube-proxy
+- Container Runtime
+
+## Topic 3: Workloads
+- Pod
+- Deployment
+- ReplicaSet
+- StatefulSet
+- DaemonSet
+- Job
+- CronJob
+
+## Topic 4: Networking
+- Service
+- ClusterIP
+- NodePort
+- LoadBalancer
+- Ingress
+- CoreDNS
+- CNI
+
+## Topic 5: Configuration and Storage
+- ConfigMap
+- Secret
+- PersistentVolume
+- PersistentVolumeClaim
+- StorageClass
+
+## Topic 6: Scaling and Health
+- HPA
+- VPA
+- Cluster Autoscaler
+- Liveness Probe
+- Readiness Probe
+- Startup Probe
+
+## Topic 7: Practical
+- YAML files
+- Pod creation
+- Deployment creation
+- Service creation
+- Scaling
+- Rollout and rollback
+- kubectl commands
+
+## Topic 8: Scenario-Based Troubleshooting
+- Pending Pod
+- CrashLoopBackOff
+- ImagePullBackOff
+- Service connectivity
+- Node NotReady
+- High traffic
+- Deployment failure
+- Storage issues
+- Application health checks
+
+---
+
+# FINAL KUBERNETES INTERVIEW CHECKLIST
+
+- [ ] Explain Kubernetes in simple English.
+- [ ] Explain Kubernetes architecture with a diagram.
+- [ ] Explain all Control Plane components.
+- [ ] Explain Worker Node components.
+- [ ] Understand Pod, Deployment and ReplicaSet.
+- [ ] Understand StatefulSet and DaemonSet.
+- [ ] Explain Kubernetes Services and Ingress.
+- [ ] Understand ConfigMap and Secret.
+- [ ] Understand PV, PVC and StorageClass.
+- [ ] Explain HPA, VPA and Cluster Autoscaler.
+- [ ] Understand Liveness, Readiness and Startup Probes.
+- [ ] Write basic Pod, Deployment and Service YAML.
+- [ ] Practice important kubectl commands.
+- [ ] Troubleshoot common Pod and Service failures.
+- [ ] Explain rolling updates and rollback.
+
+---

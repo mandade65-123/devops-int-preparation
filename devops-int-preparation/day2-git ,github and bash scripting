@@ -1,0 +1,588 @@
+# Day 2 – Git, GitHub & Bash Scripting
+## Complete DevOps Interview Questions & Answers
+# Section 1: Git Fundamentals
+
+### 1. What is Git?
+Git is a Distributed Version Control System (DVCS) used to track changes in source code and manage different versions of a project.
+**Why do we use Git?**
+- Track code changes.
+- Maintain version history.
+- Restore previous versions.
+- Collaborate with developers.
+- Manage branches.
+
+### 2. What is Version Control?
+Version Control is a system that tracks changes in files over time. It helps developers maintain different versions and recover previous code.
+
+### 3. What is the difference between Git and GitHub?
+- Git: A version control tool used to track code changes.
+- GitHub: A cloud-based platform used to host Git repositories and collaborate with developers.
+
+### 4. What is a Git Repository?
+A Git repository is a location where project files and their version history are stored.
+Types:
+- Local Repository
+- Remote Repository
+
+### 5. What is `git init`?
+It initializes a new Git repository in the current directory.
+Example:
+`git init`
+
+### 6. What is `git clone`?
+It creates a local copy of an existing remote repository.
+Example:
+`git clone https://github.com/user/project.git`
+
+### 7. What is the difference between `git init` and `git clone`?
+- `git init`: Creates a new local Git repository.
+- `git clone`: Downloads an existing repository and its history.
+
+### 8. What is the use of `git status`?
+It displays the current state of the working directory and staging area, including modified, staged and untracked files.
+
+### 9. What is the use of `git add`?
+It adds changes to the staging area before committing.
+Examples:
+- `git add file.txt`
+- `git add .`
+
+### 10. What is the use of `git commit`?
+It saves staged changes into the local repository with a commit message.
+Example:
+`git commit -m "Add application configuration"`
+
+### 11. What is the difference between `git add` and `git commit`?
+- `git add`: Moves selected changes into the staging area.
+- `git commit`: Saves staged changes in the local repository.
+
+### 12. What is the use of `git log`?
+It displays commit history, including commit IDs, authors, dates and messages.
+Example:
+`git log --oneline`
+
+### 13. What is a Git working directory?
+It is the directory where developers create, modify and delete project files.
+
+### 14. What is the staging area in Git?
+The staging area is an intermediate area where we prepare selected changes before committing them.
+
+### 15. Explain the Git workflow.
+The basic Git workflow is:
+1. Modify files in the working directory.
+2. Add changes using `git add`.
+3. Commit changes using `git commit`.
+4. Push commits to a remote repository using `git push`.
+
+### 16. What is a Git branch?
+A branch is an independent line of development. It allows developers to work on features or bug fixes without directly modifying the main branch.
+Example:
+`git branch feature-login`
+
+### 17. What is the use of `git branch`?
+It lists branches in the repository.
+Examples:
+- `git branch`: Lists local branches.
+- `git branch feature-login`: Creates a branch.
+
+### 18. What is the difference between `git checkout` and `git switch`?
+- `git checkout`: Can switch branches and restore files.
+- `git switch`: Specifically used to switch branches.
+Example:
+`git switch main`
+
+### 19. What is the use of `git merge`?
+It combines changes from one branch into another branch.
+Example:
+`git switch main`
+`git merge feature-login`
+
+### 20. What is a Merge Conflict?
+A merge conflict occurs when Git cannot automatically combine changes, usually because different branches modify the same part of a file.
+**How do you resolve it?**
+1. Open the conflicting file.
+2. Review the conflicting changes.
+3. Decide which changes to keep.
+4. Remove conflict markers.
+5. Stage the resolved file.
+6. Complete the merge commit if required.
+
+### 21. What is the difference between merge and rebase?
+- Merge: Combines branches and generally creates a merge commit when needed, preserving branch history.
+- Rebase: Replays commits on top of another base commit, creating a more linear history with new commit IDs.
+
+### 22. What is the use of `git diff`?
+It shows differences between file versions or changes.
+
+Examples:
+- `git diff`: Shows unstaged changes.
+- `git diff --staged`: Shows staged changes.
+
+### 23. What is the use of `.gitignore`?
+`.gitignore` tells Git which untracked files and directories should be ignored.
+
+Examples:
+- `.env`
+- `node_modules/`
+- `*.log`
+Note: `.gitignore` does not automatically stop tracking files that are already tracked.
+
+### 24. What is the difference between `git fetch` and `git pull`?
+- `git fetch`: Downloads remote updates without integrating them into the current branch.
+- `git pull`: Fetches remote updates and integrates them into the current branch, usually through merge or rebase depending on configuration.
+
+### 25. What is the use of `git push`?
+It uploads local commits to a remote repository.
+Example:
+`git push origin main`
+
+### 26. What is the use of `git remote -v`?
+It displays the configured remote repository URLs.
+
+### 27. What is `origin` in Git?
+`origin` is the default name commonly given to the remote repository when cloning or adding a remote.
+
+### 28. What is the difference between `git reset` and `git revert`?
+- `git reset`: Moves the current branch reference to another commit and may change the staging area or working directory depending on the option.
+- `git revert`: Creates a new commit that reverses the changes introduced by an earlier commit.
+**Important:** Revert is generally safer for shared branches because it preserves existing history.
+
+### 29. What is the difference between `git reset --soft`, `--mixed`, and `--hard`?
+- `--soft`: Moves HEAD but keeps changes staged.
+- `--mixed`: Moves HEAD and unstages changes, but keeps working-directory changes. This is the default.
+- `--hard`: Moves HEAD and discards staged and working-directory changes.
+Warning: `git reset --hard` can permanently discard uncommitted work.
+
+### 30. What is a Pull Request (PR)?
+A Pull Request is a request to review and merge changes from one branch into another on platforms like GitHub.
+It supports code review, discussion and approval before merging.
+
+### 31. What is GitHub Actions?
+GitHub Actions is a CI/CD automation platform used to build, test and deploy applications based on configured workflows and events.
+
+---
+
+# Section 2: GitHub Fundamentals
+
+### 32. What is GitHub?
+GitHub is a cloud-based platform that hosts Git repositories and supports collaboration, code reviews, issue tracking and automation.
+
+### 33. What is the difference between local and remote repositories?
+- Local repository: Stored on your computer.
+- Remote repository: Hosted on a server or platform such as GitHub.
+
+### 34. How do you connect a local repository to GitHub?
+Example:
+`git remote add origin https://github.com/user/project.git`
+Then push:
+`git push -u origin main`
+
+### 35. What is the use of `git push -u origin main`?
+It pushes the local main branch to the remote origin and sets upstream tracking for future push and pull commands.
+
+### 36. What is a README file?
+A README file describes the project, its purpose, installation steps, usage and other important information.
+Common filename: `README.md`
+
+### 37. What is a Fork in GitHub?
+A fork is a personal copy of another user's repository under your own GitHub account. It allows you to make changes without directly modifying the original repository.
+
+### 38. What is the difference between Fork and Clone?
+- Fork: Creates a copy of a repository under your GitHub account.
+- Clone: Downloads a repository to your local machine.
+
+### 39. What is a GitHub Issue?
+An Issue is used to track bugs, feature requests, tasks and discussions in a repository.
+
+### 40. What is a GitHub Pull Request review?
+It is a process where developers review proposed changes, provide feedback and approve or request changes before merging.
+
+### 41. What is SSH authentication in GitHub?
+SSH authentication allows a user to securely connect to GitHub using an SSH key pair instead of entering a username and password for every Git operation.
+
+### 42. How do you check your Git configuration?
+Examples:
+`git config --list`
+`git config --global user.name`
+`git config --global user.email`
+
+### 43. How do you configure Git username and email?
+Examples:
+`git config --global user.name "Your Name"`
+`git config --global user.email "you@example.com"`
+
+### 44. What is the difference between HTTPS and SSH for Git authentication?
+- HTTPS: Uses HTTPS URLs and commonly authenticates with a Personal Access Token or credential manager.
+- SSH: Uses a public/private key pair for authentication.
+
+---
+
+# Section 3: Bash Scripting Fundamentals
+
+### 45. What is Bash?
+Bash stands for Bourne Again Shell. It is a Unix/Linux shell used to execute commands and write scripts for automation.
+
+### 46. What is Bash Scripting?
+Bash scripting means writing multiple Linux commands in a file and executing them together to automate repetitive tasks.
+
+### 47. Why do we use Bash scripting in DevOps?
+- Automate repetitive tasks.
+- Monitor servers.
+- Manage files and directories.
+- Take backups.
+- Check services.
+- Automate deployments and maintenance tasks.
+
+### 48. What is the difference between Shell and Bash?
+- Shell: A general interface between the user and the operating system.
+- Bash: A specific type of shell and scripting language.
+
+### 49. How do you create a Bash script?
+Create a file:
+`nano script.sh`
+Add:
+`#!/bin/bash`
+`echo "Hello DevOps"`
+Save and execute:
+`chmod +x script.sh`
+`./script.sh`
+
+### 50. What is a Shebang?
+A shebang specifies which interpreter should execute a script.
+Example:
+`#!/bin/bash`
+
+### 51. What is the use of `echo`?
+It displays text or variable values in the terminal.
+Example:
+`echo "Hello World"`
+
+### 52. What are variables in Bash?
+Variables store values that can be reused in a script.
+Example:
+`name="DevOps"`
+`echo "$name"`
+Note: Do not put spaces around `=` during variable assignment.
+
+### 53. What is the difference between single and double quotes in Bash?
+- Single quotes: Preserve the enclosed text literally.
+- Double quotes: Allow variable and command substitution.
+Example:
+`name="Linux"`
+`echo '$name'` displays `$name`.
+`echo "$name"` displays `Linux`.
+
+### 54. What are command-line arguments in Bash?
+They are values passed to a script when executing it.
+
+Special variables:
+- `$0`: Script name.
+- `$1`: First argument.
+- `$2`: Second argument.
+- `$#`: Number of arguments.
+- `$@`: All arguments.
+- `$?`: Exit status of the last command.
+
+### 55. What is an if-else statement in Bash?
+It executes commands based on a condition.
+Example:
+```bash
+#!/bin/bash
+if [ "$age" -ge 18 ]; then
+    echo "Eligible"
+else
+    echo "Not eligible"
+fi
+```
+
+### 56. What is a loop in Bash?
+A loop repeatedly executes commands until its condition or iteration sequence ends.
+Example:
+```bash
+for i in 1 2 3 4 5
+do
+    echo "$i"
+done
+```
+
+### 57. What is the difference between for and while loops?
+- `for`: Commonly used to iterate over a list or sequence.
+- `while`: Repeats commands as long as a condition is true.
+
+### 58. What is a function in Bash?
+A function is a reusable block of commands.
+Example:
+```bash
+#!/bin/bash
+greet() {
+    echo "Welcome to DevOps"
+}
+
+greet
+```
+
+### 59. What is the use of `read`?
+It takes input from the user.
+Example:
+`read -p "Enter your name: " name`
+`echo "$name"`
+
+### 60. What is the use of `exit`?
+It terminates a script and returns an exit status.
+Example:
+`exit 0`
+Convention:
+- `0`: Success.
+- Non-zero: Failure or another status.
+
+### 61. What is the use of `set -e`?
+It causes a Bash script to exit when a simple command fails, subject to Bash's documented exceptions.
+It can help prevent a script from continuing after certain errors.
+
+### 62. What is the use of `crontab`?
+It schedules commands or scripts to run automatically at specified times.
+Example:
+`crontab -e`
+Example schedule:
+`0 2 * * * /home/user/backup.sh`
+This runs the script daily at 2:00 AM, according to the system's cron timezone.
+
+### 63. What is the difference between a manual command and a Bash script?
+- Manual command: Executed individually by a user.
+- Bash script: Stores multiple commands in a file and executes them together for automation.
+
+---
+
+# Section 4: Practical Bash Scripts
+
+### 64. Write a script to print a message.
+```bash
+#!/bin/bash
+echo "Welcome to DevOps"
+```
+
+### 65. Write a script to check whether a number is positive or negative.
+```bash
+#!/bin/bash
+read -p "Enter a number: " num
+if [ "$num" -gt 0 ]; then
+    echo "Positive number"
+elif [ "$num" -lt 0 ]; then
+    echo "Negative number"
+else
+    echo "Zero"
+fi
+```
+
+### 66. Write a script to check whether a file exists.
+```bash
+#!/bin/bash
+if [ -f "/etc/passwd" ]; then
+    echo "File exists"
+else
+    echo "File not found"
+fi
+```
+
+### 67. Write a script to check whether a service is running.
+
+```bash
+#!/bin/bash
+if systemctl is-active --quiet nginx; then
+    echo "Nginx is running"
+else
+    echo "Nginx is not running"
+fi
+```
+
+### 68. Write a script to check disk usage.
+```bash
+#!/bin/bash
+df -h
+```
+
+### 69. Write a script to create a backup.
+```bash
+#!/bin/bash
+tar -czf backup.tar.gz /home/user/project
+echo "Backup completed"
+```
+Note: For production backups, verify the archive, use appropriate permissions and store backups in a safe location.
+
+---
+
+# Section 5: Senior-Level and Scenario-Based Interview Questions
+
+### 70. You accidentally committed a wrong file. How will you fix it?
+First, I will check the commit history using `git log`.
+If the commit is already shared with others, I will use `git revert` to safely reverse it.
+If it is only a local commit and has not been shared, I can use `git reset` depending on whether I want to keep or discard the changes.
+
+### 71. You pushed incorrect code to GitHub. What will you do?
+I will identify the incorrect commit and understand its impact.
+For a shared branch, I will generally create a revert commit using `git revert` and push the correction.
+Then I will verify the remote repository.
+
+### 72. Two developers modify the same file. What happens?
+Git may report a merge conflict if their changes overlap.
+I will review both changes, resolve the conflict, test the code and complete the merge.
+
+### 73. Your `git push` is rejected. How will you troubleshoot?
+I will check:
+- Remote URL using `git remote -v`.
+- Current branch using `git branch`.
+- Authentication and repository permissions.
+- Whether the remote branch has new commits.
+If the remote contains new changes, I will fetch and integrate them before pushing again.
+
+### 74. You accidentally deleted a file. How can you recover it?
+If the deletion is not committed, I can restore it using:
+`git restore filename`
+If the deletion is already committed, I can recover the file from an earlier commit using Git history.
+
+### 75. A developer committed sensitive credentials to GitHub. What will you do?
+I will immediately revoke or rotate the exposed credentials.
+Then I will investigate where the secret was exposed, remove it from the repository and, if required, clean repository history.
+I will also add secret files to `.gitignore` and introduce secret scanning or secret-management practices.
+Important: Removing a secret from Git history does not make the exposed credential safe. It must be rotated.
+
+### 76. How do you maintain a clean Git history?
+I will use meaningful commit messages, small logical commits, code reviews and appropriate branch strategies.
+I may use interactive rebase for local, unpublished commits when necessary.
+
+### 77. A Bash script is not executing. How will you troubleshoot?
+I will check:
+- File permissions using `ls -l`.
+- Shebang using `head -n 1 script.sh`.
+- Syntax using `bash -n script.sh`.
+- Execution errors using `bash -x script.sh`.
+I will fix the issue and execute the script again.
+
+### 78. A Bash script runs manually but fails in cron. Why?
+Cron runs with a limited environment and may use a different working directory or PATH.
+I will use absolute paths, define required environment variables, check permissions and inspect cron logs.
+
+### 79. A backup script completed but the backup file is missing. What will you check?
+I will check the script exit status, destination directory, file permissions, disk space and archive command errors.
+I will also verify whether the backup file was created at the expected path.
+
+### 80. How will you automate a daily server backup?
+I will create a Bash script that archives the required files, adds a date to the backup filename and checks whether the archive was created successfully.
+Then I will schedule it using cron and monitor its logs.
+
+### 81. How will you prevent a Bash script from continuing after an error?
+I can use:
+`set -e`
+For more reliable scripts, I will also check command exit statuses explicitly and handle expected failures.
+
+### 82. How do you debug a Bash script?
+I can use:
+`bash -x script.sh`
+It displays commands as Bash executes them, which helps identify where the script is failing.
+
+### 83. How do you check the exit status of the last command?
+Use:
+`echo $?`
+- `0`: Command succeeded.
+- Non-zero: Command failed or returned another status.
+
+### 84. How do you schedule a script to run daily?
+I will use cron.
+Command:
+`crontab -e`
+Example:
+`0 2 * * * /home/user/backup.sh`
+It runs daily at 2 AM in the system's cron timezone.
+---
+
+# Section 6: Important Git Commands – Quick Revision
+
+| Command | Purpose |
+|---|---|
+| `git init` | Initialize repository |
+| `git clone` | Clone repository |
+| `git status` | Check repository status |
+| `git add .` | Stage changes |
+| `git commit` | Save staged changes |
+| `git log` | View commit history |
+| `git branch` | List/create branches |
+| `git switch` | Switch branches |
+| `git merge` | Merge branches |
+| `git diff` | Show differences |
+| `git fetch` | Download remote updates |
+| `git pull` | Fetch and integrate updates |
+| `git push` | Push commits to remote |
+| `git remote -v` | Show remote URLs |
+| `git restore` | Restore working-tree files |
+| `git revert` | Reverse a commit |
+| `git reset` | Move branch reference |
+| `git stash` | Temporarily save working changes |
+
+# Section 7: Important Bash Commands – Quick Revision
+
+| Command | Purpose |
+|---|---|
+| `echo` | Print output |
+| `read` | Take user input |
+| `chmod` | Change permissions |
+| `bash script.sh` | Execute Bash script |
+| `./script.sh` | Execute script directly |
+| `grep` | Search text |
+| `awk` | Process structured text |
+| `sed` | Stream editing |
+| `cut` | Extract fields |
+| `sort` | Sort lines |
+| `uniq` | Filter adjacent duplicate lines |
+| `wc` | Count lines, words and bytes |
+| `date` | Display date/time |
+| `df -h` | Check disk usage |
+| `crontab -e` | Edit scheduled tasks |
+| `bash -n` | Check Bash syntax |
+| `bash -x` | Debug Bash execution |
+
+---
+
+# Day 2 – Final Interview Preparation Checklist
+
+## Git
+- [ ] Git fundamentals
+- [ ] Git workflow
+- [ ] Staging and commits
+- [ ] Branching and merging
+- [ ] Merge conflicts
+- [ ] Fetch vs pull
+- [ ] Reset vs revert
+- [ ] Rebase vs merge
+- [ ] Git troubleshooting
+
+## GitHub
+- [ ] Git vs GitHub
+- [ ] Local vs remote repository
+- [ ] Clone, push and pull
+- [ ] Fork and Pull Request
+- [ ] SSH authentication
+- [ ] GitHub Actions
+- [ ] Repository security
+
+## Bash Scripting
+- [ ] Shell and Bash fundamentals
+- [ ] Variables and arguments
+- [ ] If-else conditions
+- [ ] For and while loops
+- [ ] Functions
+- [ ] Exit status
+- [ ] Debugging
+- [ ] Cron scheduling
+- [ ] Practical automation scripts
+
+## Interview Strategy
+
+For every scenario-based question, structure your answer like this:
+
+1. **Identify:** Understand the problem.
+2. **Investigate:** Check commands, logs and status.
+3. **Fix:** Apply the appropriate solution.
+4. **Verify:** Confirm that the issue is resolved.
+5. **Prevent:** Add a process to avoid recurrence.
+
+**Final goal:** You should be able to explain Git, GitHub and Bash in simple English, execute basic commands independently, write small automation scripts and confidently troubleshoot common DevOps situations.

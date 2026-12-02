@@ -1,0 +1,308 @@
+# JENKINS FUNDAMENTALS
+
+## Q41. What is Jenkins?
+**Answer:**  
+Jenkins is an open-source automation server used to automate software building, testing, and deployment.
+
+## Q42. Why do we use Jenkins?
+**Answer:**  
+We use Jenkins to:
+- Automate build processes.
+- Run automated tests.
+- Integrate code changes.
+- Build Docker images.
+- Automate deployment.
+- Implement CI/CD pipelines.
+
+## Q43. What is CI/CD?
+**Answer:**  
+CI/CD stands for Continuous Integration and Continuous Delivery or Continuous Deployment.
+It helps automate the process of building, testing, and delivering software.
+
+## Q44. What is Continuous Integration?
+**Answer:**  
+Continuous Integration is a practice where developers frequently merge code changes into a shared repository. Automated builds and tests help detect issues early.
+
+## Q45. What is Continuous Delivery?
+**Answer:**  
+Continuous Delivery ensures that tested code is ready for release. Production deployment usually requires approval or a manual action.
+
+## Q46. What is Continuous Deployment?
+**Answer:**  
+Continuous Deployment automatically deploys changes to production after all required checks pass, without a manual release approval.
+
+## Q47. Explain Jenkins Architecture.
+**Answer:**  
+Jenkins architecture mainly includes:
+1. Jenkins Controller
+2. Jenkins Agents
+3. Jobs
+4. Plugins
+5. Pipelines
+The controller manages Jenkins configuration, schedules work, and coordinates agents. Agents execute build and test tasks.
+
+## Q48. What is Jenkins Controller?
+**Answer:**  
+Jenkins Controller is the central component that manages jobs, configurations, scheduling, plugins, and agents.
+
+## Q49. What is Jenkins Agent?
+**Answer:**  
+A Jenkins Agent is a machine or process that executes build, test, and deployment tasks assigned by the controller.
+
+## Q50. What is a Jenkins Job?
+**Answer:**  
+A Jenkins Job is a configured task that Jenkins executes, such as building an application, running tests, or deploying software.
+
+## Q51. What is a Jenkins Plugin?
+**Answer:**  
+A Jenkins Plugin extends Jenkins functionality and provides integration with tools such as Git, Docker, Maven, and Kubernetes.
+
+## Q52. What is Jenkins Pipeline?
+**Answer:**  
+A Jenkins Pipeline is a set of automated steps used to build, test, and deploy an application.
+
+## Q53. What is Jenkinsfile?
+**Answer:**  
+A Jenkinsfile is a text file that defines a Jenkins Pipeline as code. It is commonly stored in the source-code repository.
+
+## Q54. What are the types of Jenkins Pipeline?
+**Answer:**
+1. Declarative Pipeline
+2. Scripted Pipeline
+Declarative Pipeline uses a structured syntax. Scripted Pipeline uses Groovy-based scripting with more flexibility.
+
+---
+
+# PART 6 – JENKINS PIPELINE PRACTICAL
+
+## Q55. Write a basic Jenkins Declarative Pipeline.
+**Answer:**
+```groovy
+pipeline {
+    agent any
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Checking out source code'
+            }
+        }
+        stage('Build') {
+            steps {
+                echo 'Building application'
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Running tests'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application'
+            }
+        }
+    }
+}
+```
+Explanation:
+- `pipeline`: Defines the pipeline.
+- `agent any`: Allows execution on any available agent.
+- `stages`: Groups pipeline stages.
+- `stage`: Defines an individual stage.
+- `steps`: Contains the commands to execute.
+
+## Q56. What is the use of agent any?
+**Answer:**  
+`agent any` tells Jenkins that the pipeline can run on any available agent.
+
+## Q57. What is the use of stages in Jenkins?
+**Answer:**  
+Stages divide a pipeline into logical sections such as Checkout, Build, Test, and Deploy. This makes the pipeline easier to understand and troubleshoot.
+
+## Q58. How do you integrate GitHub with Jenkins?
+**Answer:**
+1. Configure the Git repository in Jenkins.
+2. Provide the required credentials.
+3. Configure a webhook or another trigger.
+4. Jenkins detects the change or receives the trigger.
+5. Jenkins checks out the code and runs the pipeline.
+
+## Q59. What is a Webhook?
+**Answer:**  
+A webhook is an HTTP callback used by one application to notify another application when an event occurs.
+For example, GitHub can send a webhook to Jenkins when developers push new code.
+
+## Q60. How do you store credentials securely in Jenkins?
+**Answer:**  
+We use Jenkins Credentials to store secrets such as usernames, passwords, tokens, and SSH keys. We should avoid hardcoding secrets in Jenkinsfiles or source code.
+
+---
+
+# PART 7 – CI/CD WORKFLOW
+
+## Q61. Explain a complete CI/CD pipeline.
+**Answer:**  
+A typical CI/CD pipeline works like this:
+1. Developer writes code.
+2. Developer pushes code to GitHub.
+3. GitHub triggers Jenkins.
+4. Jenkins checks out the source code.
+5. Jenkins builds the application.
+6. Jenkins runs automated tests.
+7. Jenkins builds a Docker image.
+8. Jenkins pushes the image to a container registry.
+9. The deployment process updates the application environment.
+10. The team verifies the application.
+
+## Q62. How does Docker work with Jenkins?
+**Answer:**  
+Jenkins automates the Docker workflow. It can build a Docker image, run tests, push the image to a registry, and trigger deployment.
+
+## Q63. What is Build Automation?
+**Answer:**  
+Build Automation is the process of automatically compiling code, installing dependencies, and creating software packages using tools such as Jenkins, Maven, or Gradle.
+
+## Q64. What is Deployment Automation?
+**Answer:**  
+Deployment Automation is the process of automatically releasing an application to a server or environment using scripts and automation tools.
+
+## Q65. What are the benefits of CI/CD?
+**Answer:**
+- Faster software delivery.
+- Early bug detection.
+- Reduced manual work.
+- Consistent deployment.
+- Improved collaboration.
+- Repeatable release process.
+
+---
+
+# PART 8 – SCENARIO-BASED INTERVIEW QUESTIONS
+
+## Q66. Your Docker container is not starting. How will you troubleshoot?
+**Answer:**  
+First, I will check the container status using `docker ps -a`. Then I will check container logs using `docker logs`. I will inspect the container configuration, image, environment variables, and port settings. After identifying the issue, I will fix it and restart the container.
+Useful commands:
+```bash
+docker ps -a
+docker logs <container_id>
+docker inspect <container_id>
+```
+
+## Q67. Your application is running inside a container, but you cannot access it from the browser. What will you check?
+**Answer:**  
+First, I will check whether the container is running. Then I will verify port mapping, application listening port, firewall rules, and application logs. I will also check whether the application is listening on the correct network interface.
+Commands:
+```bash
+docker ps
+docker port <container_id>
+docker logs <container_id>
+```
+
+## Q68. Your Docker image size is very large. How will you reduce it?
+**Answer:**  
+I will use a smaller base image where appropriate, use a multi-stage build, remove unnecessary dependencies, and add a `.dockerignore` file. I will also avoid copying unnecessary files into the image.
+
+## Q69. Your container data disappears after removing the container. Why?
+**Answer:**  
+The data was probably stored in the container's writable layer instead of persistent storage. I will use Docker Volumes or Bind Mounts to preserve important data.
+
+## Q70. A Jenkins pipeline suddenly fails. How will you troubleshoot?
+**Answer:**  
+First, I will open the Jenkins Console Output and identify the failed stage. Then I will check the error message, build logs, credentials, dependencies, agent status, and configuration. After fixing the root cause, I will rerun the pipeline.
+
+## Q71. Jenkins is unable to clone code from GitHub. What will you check?
+**Answer:**  
+I will check the repository URL, Jenkins credentials, access permissions, network connectivity, and branch name. I will also verify whether the Git plugin and Git installation are configured correctly.
+
+## Q72. Jenkins build is successful, but deployment fails. What will you do?
+**Answer:**  
+I will check the deployment stage logs, server connectivity, SSH credentials, permissions, deployment scripts, and target environment. I will identify the root cause, fix it, and retry the deployment.
+
+## Q73. A Docker image builds successfully but the application crashes after starting. What will you check?
+**Answer:**  
+I will check container logs, startup command, environment variables, application configuration, dependencies, and port settings. I will also verify that the application is compatible with the container environment.
+
+## Q74. How will you deploy a new version without causing unnecessary downtime?
+**Answer:**  
+I will use a deployment strategy such as rolling deployment or blue-green deployment, depending on the infrastructure. I will verify the new version with health checks and keep a rollback plan ready.
+
+## Q75. Your application works on your laptop but fails in production. How can Docker help?
+**Answer:**  
+Docker packages the application and its dependencies into an image. This helps maintain a consistent runtime environment across development, testing, and production. I will also compare environment variables, secrets, network configuration, and resource settings.
+
+---
+
+# PART 9 – QUICK REVISION
+
+## Docker Commands
+
+| Command | Purpose |
+|---|---|
+| `docker --version` | Check Docker version |
+| `docker ps` | Show running containers |
+| `docker ps -a` | Show all containers |
+| `docker images` | List images |
+| `docker pull nginx` | Pull an image |
+| `docker run nginx` | Run a container |
+| `docker stop ID` | Stop a container |
+| `docker start ID` | Start a container |
+| `docker rm ID` | Remove a container |
+| `docker rmi ID` | Remove an image |
+| `docker logs ID` | View logs |
+| `docker exec -it ID sh` | Access a container |
+| `docker inspect ID` | Inspect a container |
+| `docker stats` | View resource usage |
+| `docker build -t app .` | Build an image |
+
+## Important Differences
+
+| Topic | Key Difference |
+|---|---|
+| Image vs Container | Template vs instance |
+| Docker vs VM | Shared host kernel vs guest OS |
+| RUN vs CMD | Build time vs container startup |
+| CMD vs ENTRYPOINT | Default command vs main executable |
+| Volume vs Bind Mount | Docker-managed storage vs host path |
+| CI vs CD | Integration vs delivery/deployment |
+| Controller vs Agent | Manages Jenkins vs executes tasks |
+| Declarative vs Scripted | Structured syntax vs Groovy-based flexibility |
+
+## Important Jenkins Terms
+
+| Term | Meaning |
+|---|---|
+| Jenkins | Automation server |
+| Controller | Manages Jenkins |
+| Agent | Executes pipeline tasks |
+| Job | Configured automation task |
+| Pipeline | Automated workflow |
+| Jenkinsfile | Pipeline as code |
+| Plugin | Adds Jenkins functionality |
+| Webhook | Sends event notification |
+| Console Output | Shows build logs |
+
+---
+
+
+
+## Jenkins + CI/CD
+- [ ] Explain Jenkins.
+- [ ] Explain Jenkins Architecture.
+- [ ] Understand Controller and Agent.
+- [ ] Understand Jenkins Pipeline.
+- [ ] Understand Jenkinsfile.
+- [ ] Understand GitHub Webhooks.
+- [ ] Explain CI, Continuous Delivery, and Continuous Deployment.
+- [ ] Explain the complete CI/CD workflow.
+
+## Scenario-Based Practice
+- [ ] Troubleshoot a container that is not starting.
+- [ ] Troubleshoot an inaccessible application.
+- [ ] Reduce Docker image size.
+- [ ] Troubleshoot Jenkins build failure.
+- [ ] Troubleshoot deployment failure.
+- [ ] Explain how to avoid downtime during deployment.
+
+---
+

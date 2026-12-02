@@ -1,0 +1,293 @@
+# Day 4 – Docker 
+## Complete DevOps Interview Questions & Answers
+# PART 1 – DOCKER FUNDAMENTALS
+
+## Q1. What is Docker?
+**Answer:**  
+Docker is an open-source platform used to build, package, and run applications inside containers. It helps developers run applications consistently across different environments.
+
+## Q2. Why do we use Docker?
+**Answer:**  
+We use Docker because:
+- It provides application isolation.
+- It makes deployment easier.
+- It reduces environment-related issues.
+- It provides portability.
+- It helps in scaling applications.
+
+## Q3. What is a Container?
+**Answer:**  
+A container is a lightweight, isolated environment that contains an application and its dependencies. It shares the host operating system kernel.
+
+## Q4. What is a Docker Image?
+**Answer:**  
+A Docker image is a read-only template used to create Docker containers. It contains application code, dependencies, libraries, and configuration.
+
+## Q5. What is the difference between Docker Image and Container?
+**Answer:**
+| Docker Image | Docker Container |
+|---|---|
+| Read-only template | Running or stopped instance |
+| Used to create containers | Created from an image |
+| Does not run by itself | Runs an application |
+| Can create multiple containers | Uses an image as its base |
+
+## Q6. What is Dockerfile?
+**Answer:**  
+A Dockerfile is a text file containing instructions to build a Docker image. It defines the base image, working directory, dependencies, application files, and startup command.
+
+## Q7. What is Docker Hub?
+**Answer:**  
+Docker Hub is a cloud-based registry where we can store, share, pull, and push Docker images.
+
+## Q8. What is Docker Engine?
+**Answer:**  
+Docker Engine is the core technology used to build and run containers. It includes the Docker daemon, REST API, and Docker CLI.
+
+## Q9. What is Docker Daemon?
+**Answer:**  
+Docker Daemon is a background service that manages Docker images, containers, networks, and volumes.
+
+## Q10. What is Containerization?
+**Answer:**  
+Containerization is a technology that packages an application with its dependencies into a container so it can run consistently in different environments.
+
+---
+
+# PART 2 – DOCKER ARCHITECTURE
+## Q11. Explain Docker Architecture.
+**Answer:**  
+Docker follows a client-server architecture.
+Main components:
+1. Docker Client
+2. Docker Daemon
+3. Docker Registry
+4. Docker Images
+5. Docker Containers
+The Docker client sends commands to the Docker daemon. The daemon builds images, creates containers, and manages Docker resources. Images can be pulled from or pushed to a registry.
+
+## Q12. What is Docker Client?
+**Answer:**  
+Docker Client is the command-line interface used to communicate with the Docker daemon.
+Example:
+```bash
+docker ps
+docker images
+docker run nginx
+```
+
+## Q13. What is Docker Registry?
+**Answer:**  
+A Docker Registry stores Docker images. Docker Hub is a popular public registry. Private registries can also be used.
+
+## Q14. What are Docker Volumes?
+**Answer:**  
+Docker Volumes are used to persist container data. Data stored in volumes can remain available even after a container is removed.
+
+## Q15. What is Docker Networking?
+**Answer:**  
+Docker Networking allows containers to communicate with each other and with external networks.
+Common network drivers:
+- Bridge
+- Host
+- None
+- Overlay
+
+## Q16. What is Bridge Network?
+**Answer:**  
+Bridge is the default network driver for standalone containers. It allows containers on the same bridge network to communicate.
+
+## Q17. What is Host Network?
+**Answer:**  
+Host networking allows a container to share the host machine's network namespace. It does not provide the usual separate container network isolation.
+
+## Q18. What is Docker Compose?
+**Answer:**  
+Docker Compose is a tool used to define and run multi-container applications using a YAML configuration file.
+
+## Q19. What is the difference between Docker Volume and Bind Mount?
+**Answer:**
+| Volume | Bind Mount |
+|---|---|
+| Managed by Docker | Uses a host filesystem path |
+| Stored in Docker-managed area | Uses a specified host path |
+| Useful for persistent application data | Useful for sharing host files with containers |
+
+## Q20. What is the difference between a Virtual Machine and a Container?
+**Answer:**
+| Virtual Machine | Container |
+|---|---|
+| Includes a guest OS | Shares host OS kernel |
+| Generally heavier | Generally lightweight |
+| Takes more resources | Usually uses fewer resources |
+| Starts comparatively slower | Usually starts faster |
+
+---
+
+# PART 3 – IMPORTANT DOCKER COMMANDS
+
+## Q21. How do you check Docker version?
+**Answer:**
+```bash
+docker --version
+```
+
+## Q22. How do you check running containers?
+**Answer:**
+```bash
+docker ps
+```
+
+## Q23. How do you see all containers?
+**Answer:**
+```bash
+docker ps -a
+```
+
+## Q24. How do you check Docker images?
+**Answer:**
+```bash
+docker images
+```
+
+## Q25. How do you pull an image?
+**Answer:**
+```bash
+docker pull nginx
+```
+
+## Q26. How do you run a container?
+**Answer:**
+```bash
+docker run -d -p 8080:80 nginx
+```
+Here:
+- `-d` runs the container in the background.
+- `-p` maps the host port to the container port.
+- `nginx` is the image name.
+
+## Q27. How do you stop a container?
+**Answer:**
+```bash
+docker stop <container_id>
+```
+
+## Q28. How do you start a stopped container?
+**Answer:**
+```bash
+docker start <container_id>
+```
+
+## Q29. How do you remove a container?
+**Answer:**
+```bash
+docker rm <container_id>
+```
+
+## Q30. How do you remove an image?
+**Answer:**
+```bash
+docker rmi <image_id>
+```
+
+## Q31. How do you check container logs?
+**Answer:**
+```bash
+docker logs <container_id>
+```
+
+## Q32. How do you access a running container?
+**Answer:**
+```bash
+docker exec -it <container_id> bash
+```
+Some minimal images may not include Bash. In that case:
+```bash
+docker exec -it <container_id> sh
+```
+
+## Q33. How do you inspect a container?
+**Answer:**
+```bash
+docker inspect <container_id>
+```
+
+## Q34. How do you check resource usage?
+**Answer:**
+```bash
+docker stats
+```
+
+## Q35. How do you see container port mappings?
+**Answer:**
+```bash
+docker port <container_id>
+```
+
+---
+
+# PART 4 – DOCKERFILE PRACTICAL
+
+## Q36. Write a basic Dockerfile for a Node.js application.
+**Answer:**
+```dockerfile
+FROM node:22-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+EXPOSE 3000
+CMD ["npm", "start"]
+```
+Explanation:
+- `FROM`: Selects the base image.
+- `WORKDIR`: Sets the working directory.
+- `COPY`: Copies files into the image.
+- `RUN`: Executes commands while building the image.
+- `EXPOSE`: Documents the application port.
+- `CMD`: Defines the default startup command.
+
+## Q37. What is the difference between RUN and CMD?
+**Answer:**
+| RUN | CMD |
+|---|---|
+| Executes during image build | Executes when container starts |
+| Creates an image layer | Defines the default runtime command |
+| Can appear multiple times | Only the last CMD instruction takes effect |
+
+## Q38. What is the difference between CMD and ENTRYPOINT?
+**Answer:**  
+CMD provides a default command or arguments for a container. ENTRYPOINT defines the main executable that runs when the container starts.
+
+## Q39. What is a Docker Image Layer?
+**Answer:**  
+A Docker image is built in layers. Instructions such as RUN, COPY, and ADD can create image layers. Docker can reuse cached layers to make builds faster.
+
+## Q40. What is a .dockerignore file?
+**Answer:**  
+A `.dockerignore` file specifies files and directories that should not be sent to the Docker build context.
+Example:
+```text
+node_modules
+.git
+.env
+*.log
+```
+It helps reduce build context size and prevents unnecessary or sensitive files from being included.
+
+---
+# PART 5 – DAY 4 PREPARATION CHECKLIST
+
+## Docker
+- [ ] Explain Docker and its benefits.
+- [ ] Explain Image vs Container.
+- [ ] Explain Docker Architecture.
+- [ ] Understand Dockerfile.
+- [ ] Practice important Docker commands.
+- [ ] Understand Volumes and Networking.
+- [ ] Understand Docker Compose.
+- [ ] Build and run a Docker image.
+
+
+---
+

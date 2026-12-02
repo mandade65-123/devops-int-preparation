@@ -1,0 +1,544 @@
+# TERRAFORM – COMPLETE DEVOPS INTERVIEW QUESTIONS & ANSWERS
+# PART 1 – TERRAFORM FUNDAMENTALS
+
+## Q1. What is Terraform?
+**Answer:**  
+Terraform is an open-source Infrastructure as Code (IaC) tool developed by HashiCorp. It is used to provision and manage infrastructure using configuration files.
+
+## Q2. Why do we use Terraform?
+**Answer:**  
+We use Terraform to:
+- Automate infrastructure provisioning.
+- Reduce manual work.
+- Maintain consistent environments.
+- Manage infrastructure through code.
+- Reuse infrastructure configurations.
+- Track infrastructure changes.
+
+## Q3. What is Infrastructure as Code (IaC)?
+**Answer:**  
+Infrastructure as Code is the practice of creating and managing infrastructure using configuration files instead of manually creating resources.
+
+## Q4. What are the benefits of IaC?
+**Answer:**
+- Automation
+- Consistency
+- Repeatability
+- Version control
+- Faster deployment
+- Reduced human errors
+
+## Q5. What is HCL?
+**Answer:**  
+HCL stands for HashiCorp Configuration Language. It is the language used to write Terraform configuration files.
+
+## Q6. What is a Terraform Provider?
+**Answer:**  
+A Provider is a plugin that allows Terraform to interact with cloud platforms and other services such as AWS, Azure, and Google Cloud.
+
+## Q7. What is a Terraform Resource?
+**Answer:**  
+A Resource represents an infrastructure object that Terraform manages, such as an EC2 instance, S3 bucket, or VPC.
+
+## Q8. What is a Terraform Module?
+**Answer:**  
+A Module is a reusable collection of Terraform configuration files. It helps organize infrastructure code and avoid duplication.
+
+## Q9. What is Terraform State?
+**Answer:**  
+Terraform State is a file that records information about infrastructure resources managed by Terraform. It helps Terraform map configuration to real infrastructure.
+
+## Q10. What is the difference between Terraform and CloudFormation?
+**Answer:**
+| Terraform | CloudFormation |
+|---|---|
+| Supports multiple providers | Primarily designed for AWS |
+| Uses HCL | Uses JSON or YAML |
+| Supports reusable modules | Supports reusable templates |
+| Maintains Terraform state | Manages stack state |
+
+---
+
+# PART 2 – TERRAFORM ARCHITECTURE AND WORKING
+## Q11. Explain Terraform Architecture.
+**Answer:**  
+Terraform works with these important components:
+1. Terraform Configuration
+2. Terraform CLI
+3. Providers
+4. State File
+5. Infrastructure APIs
+Terraform reads configuration files, communicates with providers, compares the desired configuration with the current state, and creates an execution plan.
+
+## Q12. Explain Terraform Workflow.
+**Answer:**
+1. Write Terraform configuration files.
+2. Run `terraform init`.
+3. Run `terraform validate`.
+4. Run `terraform plan`.
+5. Run `terraform apply`.
+6. Terraform provisions the infrastructure.
+7. Terraform updates the state file.
+
+## Q13. What is terraform init?
+**Answer:**  
+`terraform init` initializes a Terraform working directory and downloads the required providers and modules.
+
+## Q14. What is terraform validate?
+**Answer:**  
+`terraform validate` checks whether Terraform configuration files have valid syntax and structure.
+
+## Q15. What is terraform plan?
+**Answer:**  
+`terraform plan` previews the changes Terraform intends to make before applying them.
+
+## Q16. What is terraform apply?
+**Answer:**  
+`terraform apply` executes the planned changes and creates, updates, or deletes infrastructure resources.
+
+## Q17. What is terraform destroy?
+**Answer:**  
+`terraform destroy` destroys the infrastructure managed by the current Terraform configuration and state.
+
+## Q18. What is terraform fmt?
+**Answer:**  
+`terraform fmt` formats Terraform configuration files according to standard formatting rules.
+
+## Q19. What is terraform output?
+**Answer:**  
+`terraform output` displays output values defined in the Terraform configuration.
+
+## Q20. What is terraform show?
+**Answer:**  
+`terraform show` displays the current state or a saved plan in a readable format.
+
+---
+
+# PART 3 – TERRAFORM CONFIGURATION FILES
+
+## Q21. What are the important Terraform files?
+**Answer:**
+| File |                    | Purpose |
+|---|---|
+| `main.tf` |               |Main resource configuration |
+| `variables.tf`            | Input variable definitions |
+| `outputs.tf`              | Output definitions |
+| `providers.tf`            | Provider configuration |
+| `terraform.tfvars`        | Variable values |
+| `versions.tf`             | Terraform and provider version constraints |
+| `.terraform.lock.hcl`     | Locks selected provider versions |
+| `terraform.tfstate`       | Records managed infrastructure state |
+
+## Q22. What is a Variable in Terraform?
+**Answer:**  
+Variables are used to pass dynamic values into Terraform configurations. They make code reusable and flexible.
+Example:
+```hcl
+variable "instance_type" {
+  type    = string
+  default = "t3.micro"
+}
+```
+
+## Q23. What is an Output in Terraform?
+**Answer:**  
+Outputs display useful information after Terraform provisions infrastructure, such as an EC2 public IP address.
+Example:
+```hcl
+output "instance_id" {
+  value = aws_instance.web.id
+}
+```
+
+## Q24. What is a Local Value?
+**Answer:**  
+Local values are named expressions used to simplify and reuse values inside Terraform configuration.
+Example:
+```hcl
+locals {
+  project_name = "devops-project"
+}
+```
+
+## Q25. What is a Data Source?
+**Answer:**  
+A Data Source allows Terraform to read information about existing infrastructure or external resources without managing their lifecycle as a resource.
+
+## Q26. What is the difference between Resource and Data Source?
+**Answer:**
+| Resource | Data Source |
+|---|---|
+| Creates or manages infrastructure | Reads existing information |
+| Manages resource lifecycle | Retrieves information |
+| Can create, update, or delete resources | Does not manage the resource lifecycle |
+
+## Q27. What is a Terraform Backend?
+**Answer:**  
+A Backend defines where Terraform stores its state file. It can store state locally or remotely.
+
+## Q28. What is a Remote Backend?
+**Answer:**  
+A Remote Backend stores Terraform state in a remote location. It supports team collaboration and can provide state locking depending on the backend.
+
+## Q29. Why do we use S3 as a Terraform Backend?
+**Answer:**  
+We can use an S3 bucket to store Terraform state remotely. It allows team members to access shared state and supports versioning and other storage controls.
+For concurrent operations, use a backend-supported locking mechanism. With current S3 backend configurations, native S3 lock files can be enabled using `use_lockfile`.
+
+## Q30. What is State Locking?
+**Answer:**  
+State Locking prevents multiple Terraform operations from modifying the same state simultaneously when the backend supports locking.
+
+## Q31. What is Terraform Workspace?
+**Answer:**  
+Terraform Workspaces allow us to manage multiple state instances using the same configuration.
+Example:
+- Development
+- Testing
+- Production
+Workspaces provide separate state instances, but they do not automatically provide full environment isolation.
+
+---
+
+# PART 4 – TERRAFORM ADVANCED CONCEPTS
+
+## Q32. What is Terraform Module?
+**Answer:**  
+A Module is a reusable collection of Terraform files that can be called from another Terraform configuration.
+
+## Q33. What is the Root Module?
+**Answer:**  
+The Root Module is the Terraform configuration in the current working directory where Terraform commands are executed.
+
+## Q34. What is a Child Module?
+**Answer:**  
+A Child Module is a module called from another Terraform module. It helps organize reusable infrastructure components.
+
+## Q35. What is the difference between count and for_each?
+**Answer:**
+| count | for_each |
+|---|---|
+| Creates multiple instances using a number | Creates instances using a map or set |
+| Uses numeric indexes | Uses keys |
+| Useful for simple repeated resources | Useful when each resource has a distinct identity |
+
+## Q36. What is depends_on?
+**Answer:**  
+`depends_on` explicitly defines a dependency between Terraform resources or modules when Terraform cannot infer it automatically.
+
+## Q37. What is Lifecycle in Terraform?
+**Answer:**  
+The lifecycle meta-argument controls certain resource lifecycle behaviors.
+Common options:
+- `create_before_destroy`
+- `prevent_destroy`
+- `ignore_changes`
+
+## Q38. What is terraform import?
+**Answer:**  
+`terraform import` associates an existing infrastructure resource with a Terraform resource address in state. A matching resource configuration should also be written.
+
+## Q39. What is terraform state list?
+**Answer:**  
+It lists the resource addresses recorded in the Terraform state.
+
+## Q40. What is terraform state mv?
+**Answer:**  
+It moves a resource address within Terraform state. It is useful when refactoring configuration without recreating infrastructure.
+
+## Q41. What is terraform state rm?
+**Answer:**  
+It removes a resource address from Terraform state without deleting the actual infrastructure resource.
+
+## Q42. What is Drift in Terraform?
+**Answer:**  
+Drift occurs when actual infrastructure differs from the Terraform configuration or the last recorded state, often because of manual changes.
+
+## Q43. What is a Sensitive Variable?
+**Answer:**  
+A sensitive variable is marked with `sensitive = true` so Terraform redacts its value in many normal CLI outputs. It does not automatically encrypt the value in state.
+
+## Q44. How do you manage secrets in Terraform?
+**Answer:**  
+I avoid hardcoding secrets in configuration files. I use secure secret-management systems, environment variables, or protected CI/CD credentials. I also secure Terraform state because sensitive values may be stored in it.
+
+---
+
+# PART 5 – PRACTICAL TERRAFORM CONFIGURATION
+## Q45. Write a basic Terraform configuration to create an AWS EC2 instance.
+**Answer:**
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
+  }
+}
+provider "aws" {
+  region = "ap-south-1"
+}
+resource "aws_instance" "web" {
+  ami           = "ami-xxxxxxxx"
+  instance_type = "t3.micro"
+  tags = {
+    Name = "DevOps-Server"
+  }
+}
+output "instance_id" {
+  value = aws_instance.web.id
+}
+```
+**Note:** Replace the AMI placeholder with a valid AMI ID for the selected region. Configure AWS credentials securely before applying.
+
+## Q46. How do you create an S3 bucket using Terraform?
+**Answer:**
+```hcl
+resource "aws_s3_bucket" "my_bucket" {
+  bucket = "my-unique-devops-bucket-name"
+
+  tags = {
+    Name = "DevOpsBucket"
+  }
+}
+```
+The bucket name must be globally unique.
+
+## Q47. How do you use Terraform variables in an EC2 resource?
+**Answer:**
+```hcl
+variable "instance_type" {
+  type    = string
+  default = "t3.micro"
+}
+resource "aws_instance" "web" {
+  ami           = "ami-xxxxxxxx"
+  instance_type = var.instance_type
+}
+```
+
+## Q48. How do you create multiple EC2 instances using count?
+**Answer:**
+```hcl
+resource "aws_instance" "web" {
+  count         = 2
+  ami           = "ami-xxxxxxxx"
+  instance_type = "t3.micro"
+}
+```
+This creates two instances using the same resource configuration.
+
+## Q49. How do you define a Terraform output for an EC2 public IP?
+**Answer:**
+```hcl
+output "public_ip" {
+  value = aws_instance.web.public_ip
+}
+```
+
+## Q50. How do you use a Terraform module?
+**Answer:**
+```hcl
+module "network" {
+  source = "./modules/network"
+
+  vpc_cidr = "10.0.0.0/16"
+}
+```
+The module must exist at the specified path and define the required input variable.
+
+---
+
+# PART 6 – TERRAFORM COMMANDS QUICK REVISION
+
+| Command | Purpose |
+|---|---|
+| `terraform version` | Check Terraform version |
+| `terraform init` | Initialize working directory |
+| `terraform fmt` | Format configuration |
+| `terraform validate` | Validate configuration |
+| `terraform plan` | Preview changes |
+| `terraform apply` | Apply infrastructure changes |
+| `terraform destroy` | Destroy managed infrastructure |
+| `terraform show` | Display state or plan |
+| `terraform output` | Display output values |
+| `terraform providers` | Show provider requirements |
+| `terraform state list` | List resources in state |
+| `terraform state show ADDRESS` | Show resource state |
+| `terraform workspace list` | List workspaces |
+| `terraform workspace new dev` | Create workspace |
+| `terraform import ADDRESS ID` | Import existing resource into state |
+| `terraform plan -out=tfplan` | Save execution plan |
+
+**Important:** Always review the plan before applying changes, especially in production.
+
+---
+
+# PART 7 – SCENARIO-BASED INTERVIEW QUESTIONS
+
+## Q51. Terraform apply fails. How will you troubleshoot?
+**Answer:**  
+First, I will read the error message carefully. Then I will check Terraform configuration, provider settings, credentials, permissions, and resource arguments. After fixing the issue, I will run `terraform validate` and `terraform plan` again.
+
+## Q52. Your Terraform state file is deleted. What will you do?
+**Answer:**  
+First, I will check whether a backup or remote state version is available. I will recover the correct state if possible. If recovery is not possible, I will carefully inspect existing infrastructure and import resources into a new state. I will avoid blindly running apply because it may create duplicate resources.
+
+## Q53. Two engineers run terraform apply at the same time. What can happen?
+**Answer:**  
+Concurrent operations may cause state conflicts or unexpected infrastructure changes. I will use a remote backend with state locking so only one operation can modify the state at a time.
+
+## Q54. Someone manually changes an EC2 instance outside Terraform. What will you do?
+**Answer:**  
+This creates infrastructure drift. I will run `terraform plan` to identify the difference. Then I will decide whether to update the Terraform configuration to match the desired change or revert the manual change through Terraform.
+
+## Q55. Terraform is trying to recreate an existing resource. What will you check?
+**Answer:**  
+I will inspect the Terraform plan, resource configuration, state file, resource identity, and any changes to immutable attributes. I will identify why replacement is required before applying the plan.
+
+## Q56. You need to manage Development and Production infrastructure. How will you do it?
+**Answer:**  
+I will create reusable Terraform modules and maintain separate configurations, variable values, and state for each environment. I can use separate backend configurations or workspaces where appropriate.
+
+## Q57. Your Terraform state contains sensitive information. What will you do?
+**Answer:**  
+I will restrict access to the state file, use encrypted remote storage, enable versioning and appropriate access controls, and avoid exposing state through logs or public repositories. I will also rotate any secrets that may have been exposed.
+
+## Q58. Terraform shows that a resource will be destroyed. What will you do?
+**Answer:**  
+I will not apply immediately. I will inspect the plan and understand why Terraform wants to destroy the resource. I will check configuration changes, dependencies, and lifecycle rules before proceeding.
+
+## Q59. You created an EC2 instance manually and now want Terraform to manage it. What will you do?
+**Answer:**  
+I will write the matching Terraform resource configuration and use `terraform import` to associate the existing EC2 instance with Terraform state. Then I will run `terraform plan` and reconcile the configuration with the actual resource.
+
+## Q60. Your Terraform provider version changes unexpectedly. How will you prevent this?
+**Answer:**  
+I will define provider version constraints in the Terraform configuration and commit `.terraform.lock.hcl` to version control. This helps keep provider selections consistent across environments.
+
+## Q61. Your Terraform plan wants to replace a production database. What will you do?
+**Answer:**  
+I will stop and review the plan carefully. I will identify the attribute causing replacement, check backups and dependencies, and coordinate an approved change window. I will never apply a destructive production change without proper review and approval.
+
+## Q62. How will you avoid accidental deletion of important infrastructure?
+**Answer:**  
+I can use lifecycle rules such as `prevent_destroy` for critical resources, review plans, protect state files, and require approvals before production changes.
+
+## Q63. A Terraform module is failing. How will you troubleshoot?
+
+**Answer:**  
+I will check the module source, input variables, required provider versions, outputs, and module configuration. Then I will run `terraform init`, `terraform validate`, and `terraform plan`.
+
+## Q64. How will you use Terraform in a CI/CD pipeline?
+
+**Answer:**  
+I will configure the pipeline to format and validate Terraform files, run `terraform plan`, and publish the plan for review. After approval, the pipeline can run `terraform apply` using secure credentials and the correct remote backend.
+
+## Q65. How will you provision infrastructure consistently across multiple environments?
+**Answer:**  
+I will create reusable Terraform modules and use separate environment configurations and variable files. I will also maintain separate state and apply the same version-controlled infrastructure code across environments.
+
+---
+
+# PART 8 – TERRAFORM WITH DEVOPS WORKFLOW
+
+## Q66. How does Terraform fit into a DevOps workflow?
+**Answer:**  
+Terraform automates infrastructure provisioning. We can use it to create AWS resources such as VPCs, subnets, EC2 instances, Security Groups, and S3 buckets.
+A typical workflow:
+1. Write Terraform configuration.
+2. Push the code to GitHub.
+3. Jenkins triggers a pipeline.
+4. Pipeline runs Terraform formatting and validation.
+5. Pipeline generates a Terraform plan.
+6. Team reviews and approves the plan.
+7. Terraform applies the approved changes.
+8. Monitoring tools check infrastructure health.
+
+## Q67. What is the difference between Terraform and Ansible?
+**Answer:**
+| Terraform | Ansible |
+|---|---|
+| Infrastructure provisioning | Configuration management and automation |
+| Uses HCL | Uses YAML playbooks |
+| Maintains state | Generally agentless |
+| Creates and manages resources | Configures systems and runs tasks |
+
+## Q68. What is the difference between Terraform and Kubernetes?
+**Answer:**  
+Terraform is mainly used to provision infrastructure, while Kubernetes manages containerized application workloads running on that infrastructure. They can be used together.
+
+---
+
+# PART 9 – IMPORTANT TERRAFORM DIFFERENCES
+
+| Topic | Difference |
+|---|---|
+| init vs plan | Initialize vs preview changes |
+| plan vs apply | Preview vs execute |
+| Resource vs Data Source | Manage vs read |
+| Variable vs Output | Input vs returned value |
+| Local vs Variable | Internal expression vs configurable input |
+| Local Backend vs Remote Backend | Local state vs remotely stored state |
+| count vs for_each | Numeric instances vs keyed instances |
+| Terraform vs Ansible | Provisioning vs configuration automation |
+| Terraform vs CloudFormation | Multi-provider IaC vs AWS-native IaC |
+| Workspace vs Module | Separate state instance vs reusable configuration |
+
+---
+
+# PART 10 – FINAL TERRAFORM INTERVIEW CHECKLIST
+
+## Fundamentals
+- [ ] What is Terraform?
+- [ ] What is Infrastructure as Code?
+- [ ] What is HCL?
+- [ ] What is a Provider?
+- [ ] What is a Resource?
+- [ ] What is a Module?
+- [ ] What is Terraform State?
+
+## Commands and Workflow
+- [ ] terraform init
+- [ ] terraform fmt
+- [ ] terraform validate
+- [ ] terraform plan
+- [ ] terraform apply
+- [ ] terraform destroy
+- [ ] terraform output
+
+## Configuration
+- [ ] main.tf
+- [ ] variables.tf
+- [ ] outputs.tf
+- [ ] providers.tf
+- [ ] terraform.tfvars
+- [ ] State file
+- [ ] Backend
+- [ ] Modules
+- [ ] Data Sources
+
+## Advanced Concepts
+- [ ] Remote Backend
+- [ ] State Locking
+- [ ] Workspaces
+- [ ] count and for_each
+- [ ] depends_on
+- [ ] Lifecycle
+- [ ] Import
+- [ ] Drift
+- [ ] Sensitive variables
+
+## Scenario-Based Practice
+- [ ] Terraform apply failure
+- [ ] State file deletion
+- [ ] State locking conflict
+- [ ] Infrastructure drift
+- [ ] Unexpected resource replacement
+- [ ] Production resource deletion
+- [ ] Importing existing resources
+- [ ] Terraform in Jenkins pipeline
+
+---
+

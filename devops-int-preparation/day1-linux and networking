@@ -1,0 +1,326 @@
+# Day 1 – Linux Fundamentals
+## Complete Interview Questions & Answers
+### Section 1: Linux Basic Commands
+
+### 1. What is the difference between `apt install` and `apt remove`?
+- `apt install`: Installs a software package.
+- `apt remove`: Uninstalls a package but generally keeps its system-wide configuration files.
+
+### 2. What is `sudo` and what is root?
+- `sudo`: Allows a normal user to execute commands with elevated privileges.
+- `root`: The superuser account with full system permissions.
+
+### 3. What is the difference between `su` and `sudo`?
+- `su`: Switches to another user account.
+- `sudo`: Executes a specific command with elevated privileges.
+
+### 4. What is the difference between `pwd` and `ls`?
+- `pwd`: Displays the current working directory.
+- `ls`: Lists files and directories.
+
+### 5. What is the difference between `ls` and `ls -l`?
+- `ls`: Displays files and directories.
+- `ls -l`: Displays detailed information such as permissions, owner, size and date.
+
+### 6. What is the difference between `cd` and `mkdir`?
+- `cd`: Changes the current directory.
+- `mkdir`: Creates a new directory.
+
+### 7. What is the difference between `cp` and `mv`?
+- `cp`: Copies files or directories.
+- `mv`: Moves or renames files or directories.
+
+### 8. What is the difference between `rm` and `rmdir`?
+- `rm`: Removes files; with `-r`, it can remove directories recursively.
+- `rmdir`: Removes empty directories only.
+
+### 9. What is the difference between `cat` and `less`?
+- `cat`: Displays file contents directly.
+- `less`: Displays file contents page by page.
+
+### 10. What is the difference between `head` and `tail`?
+- `head`: Displays the first 10 lines by default.
+- `tail`: Displays the last 10 lines by default.
+- `tail -f`: Continuously follows new log entries.
+
+### 11. What is the difference between `grep` and `find`?
+- `grep`: Searches for text or patterns inside files.
+- `find`: Searches for files and directories.
+
+### 12. What is the difference between `df -h` and `du -sh`?
+- `df -h`: Displays filesystem disk usage.
+- `du -sh`: Displays the total size of a file or directory.
+
+### 13. What is the difference between `free -h` and `df -h`?
+- `free -h`: Displays RAM and memory usage.
+- `df -h`: Displays disk space usage.
+
+### 14. What is the use of the `top` command?
+Displays running processes and real-time CPU and memory usage.
+
+### 15. What is the difference between `top` and `ps`?
+- `top`: Displays processes and resource usage in real time.
+- `ps`: Displays a snapshot of running processes.
+
+### 16. What is a process and what is PID?
+- Process: A program that is currently running.
+- PID: A unique Process ID assigned to a process.
+
+### 17. How do you kill a process in Linux?
+- `kill PID`: Sends SIGTERM by default for graceful termination.
+- `kill -9 PID`: Sends SIGKILL to forcefully terminate a process.
+
+### 18. What are file permissions in Linux?
+Linux permissions control who can read, write, or execute a file.
+Three categories:
+- User/Owner
+- Group
+- Others
+
+### 19. What is the use of `chmod`?
+Changes file or directory permissions.
+Example: `chmod 755 file.sh`
+- 7 = Read + Write + Execute
+- 5 = Read + Execute
+- 5 = Read + Execute
+
+### 20. What is the difference between `chmod` and `chown`?
+- `chmod`: Changes permissions.
+- `chown`: Changes ownership.
+
+### 21. What is the difference between absolute and relative paths?
+- Absolute path: Starts from `/`.
+- Relative path: Is based on the current working directory.
+
+### 22. What is the use of `whoami`?
+Displays the current username.
+
+### 23. What is the use of `uname`?
+Displays system and kernel information.
+- `uname -a`: All available system information.
+- `uname -r`: Kernel release.
+
+### 24. What is the use of `date`?
+Displays the current system date and time.
+
+### 25. What is the use of `uptime`?
+Displays system running time, logged-in users and load averages.
+
+### 26. What is the difference between `reboot` and `shutdown`?
+- `reboot`: Restarts the system.
+- `shutdown`: Safely shuts down the system.
+
+### 27. What is the difference between `systemctl start` and `systemctl enable`?
+- `systemctl start`: Starts a service immediately.
+- `systemctl enable`: Configures it to start automatically during future boots.
+
+### 28. What is the use of `systemctl status`?
+Displays whether a service is active, inactive, or failed.
+Example: `systemctl status nginx`
+
+### 29. What is the use of `journalctl`?
+Displays system logs collected by systemd.
+Examples:
+- `journalctl -u nginx`
+- `journalctl -f`
+
+### 30. What is the difference between `service` and `systemctl`?
+- `systemctl`: Modern service-management command for systemd-based systems.
+- `service`: Traditional service-management command and compatibility interface.
+
+### 31. What is the difference between `apt update` and `apt upgrade`?
+- `apt update`: Refreshes package repository information.
+- `apt upgrade`: Installs available updates for installed packages.
+
+### 32. What is the difference between `apt install` and `apt remove`?
+- `apt install`: Installs a package.
+- `apt remove`: Removes an installed package.
+
+### 33. What is the difference between `apt remove` and `apt purge`?
+- `apt remove`: Removes the package but generally retains system-wide configuration files.
+- `apt purge`: Removes the package and its system-wide configuration files.
+
+### 34. What is the difference between `tar` and `zip`?
+- `tar`: Combines multiple files and directories into one archive; compression is optional.
+- `zip`: Creates a compressed archive.
+Examples:
+- `tar -czvf backup.tar.gz folder/`
+- `zip -r backup.zip folder/`
+
+### 35. What is the difference between `gzip` and `gunzip`?
+- `gzip`: Compresses files.
+- `gunzip`: Decompresses `.gz` files.
+
+### 36. What is the difference between `wget` and `curl`?
+- `wget`: Mainly used to download files.
+- `curl`: Transfers data to or from servers and is commonly used for HTTP requests and API testing.
+
+### 37. What is the use of `history`?
+Displays previously executed commands.
+Example: `history 10` displays the last 10 commands.
+---
+
+## Section 2: Important Concept – Sudoers
+
+### 38. What is the sudoers file in Linux?
+The sudoers file controls which users or groups can execute commands with elevated privileges using `sudo`.
+The main configuration file is:
+`/etc/sudoers`
+
+### 39. What is the use of the sudoers file?
+It allows administrators to provide controlled sudo access to users without giving everyone full root access.
+
+### 40. How do you safely edit the sudoers file?
+Use:
+`sudo visudo`
+`visudo` checks the syntax before saving changes and helps prevent configuration errors.
+
+### 41. What is the difference between sudo and sudoers?
+- `sudo`: Command used to execute commands with elevated privileges.
+- `sudoers`: Configuration that defines who can use sudo and which commands they can execute.
+
+### 42. How do you give a user sudo access?
+On Ubuntu/Debian, one common method is:
+`sudo usermod -aG sudo username`
+On many RHEL-based systems, the administrative group is `wheel`:
+`sudo usermod -aG wheel username`
+The user may need to log out and log back in for group membership to apply.
+
+### 43. What is the `/etc/sudoers.d/` directory?
+It contains additional sudo configuration files. Administrators can use it to manage user-specific or application-specific sudo rules separately.
+
+### 44. What does NOPASSWD mean in sudoers?
+It allows a specified user to execute specified sudo commands without entering a password.
+Example sudoers rule:
+`username ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart nginx`
+This allows that user to restart Nginx without a password prompt.
+**Security note:** Grant only the commands required. Avoid giving unrestricted passwordless root access.
+
+---
+
+## Section 3: Linux-Based Senior-Level Interview Questions
+
+### 45. A Linux server is running slowly. How will you troubleshoot it?
+First, I will check system resource usage.
+Commands:
+- `top`: Check CPU and memory usage.
+- `free -h`: Check RAM usage.
+- `df -h`: Check disk space.
+- `uptime`: Check system load average.
+- `ps aux`: Identify running processes.
+Then I will investigate the resource-heavy process and check relevant logs.
+
+### 46. Your server disk usage is 100%. What will you do?
+First, I will run:
+`df -h`
+Then I will identify large directories:
+`du -sh /* 2>/dev/null`
+I will locate large log files, check whether they are safe to clean or rotate, and take a backup if needed. Finally, I will verify disk space again using `df -h`.
+
+### 47. A Linux service is not starting. How will you troubleshoot it?
+I will check the service status:
+`systemctl status nginx`
+Then check logs:
+`journalctl -u nginx -n 50`
+I will verify the configuration, permissions, dependencies and port availability. After fixing the issue, I will restart the service and verify its status.
+
+### 48. A process is consuming 100% CPU. What will you do?
+I will use:
+`top`
+Then identify the process ID and investigate it using:
+`ps -p PID -o pid,ppid,cmd,%cpu,%mem`
+I will check application logs and determine the root cause. If appropriate, I will stop the process gracefully using `kill PID`.
+
+### 49. A user cannot execute a script. How will you troubleshoot it?
+I will check file permissions:
+`ls -l script.sh`
+If execute permission is missing, I will grant it:
+`chmod +x script.sh`
+Then I will execute it:
+`./script.sh`
+I will also check the file owner, script interpreter and any errors in the script.
+
+### 50. A user is getting Permission Denied. What will you check?
+I will check:
+- File permissions using `ls -l`.
+- File ownership using `ls -l` or `stat`.
+- Directory permissions.
+- User and group membership using `id`.
+If required, I will correct permissions using `chmod` or ownership using `chown`, following least-privilege principles.
+
+### 51. How will you check whether a service is running after a server reboot?
+I will execute:
+`systemctl status nginx`
+To check whether it is enabled at boot:
+`systemctl is-enabled nginx`
+If necessary, I will inspect boot-related logs using `journalctl -b`.
+
+### 52. What will you do if a Linux server suddenly becomes unresponsive?
+I will investigate from the available console or monitoring access.
+I will check:
+- CPU and memory usage.
+- Disk space and disk I/O.
+- System load.
+- Running processes.
+- System logs.
+If SSH is unavailable, I will use the cloud or infrastructure console to investigate. I will avoid rebooting until I understand the situation, unless recovery requires it.
+
+### 53. How do you find the largest files in Linux?
+One useful command is:
+`du -ah /var 2>/dev/null | sort -rh | head -10`
+It displays the 10 largest files or directories under `/var`.
+
+### 54. What is the difference between SIGTERM and SIGKILL?
+- SIGTERM (15): Requests a process to terminate gracefully.
+- SIGKILL (9): Forcefully terminates a process and cannot be caught or ignored.
+
+### 55. What is the principle of least privilege?
+It means giving users and applications only the minimum permissions needed to perform their tasks.
+For example, instead of giving a developer full root access, I can provide permission to restart only a required service through a restricted sudoers rule.
+
+---
+
+## Section 4: Linux Commands – Quick Revision
+
+| Command      | Purpose                |
+| ------------ | ---------------------- |
+| `pwd`        | Current directory      |
+| `ls -l`      | Detailed file listing  |
+| `cd`         | Change directory       |
+| `mkdir`      | Create directory       |
+| `cp`         | Copy                   |
+| `mv`         | Move or rename         |
+| `rm`         | Remove                 |
+| `cat`        | Display file           |
+| `less`       | View file page by page |
+| `grep`       | Search text            |
+| `find`       | Search files           |
+| `df -h`      | Disk usage             |
+| `du -sh`     | Directory/file size    |
+| `free -h`    | Memory usage           |
+| `top`        | Monitor processes      |
+| `ps aux`     | Process snapshot       |
+| `kill`       | Terminate process      |
+| `chmod`      | Change permissions     |
+| `chown`      | Change ownership       |
+| `whoami`     | Current username       |
+| `uname -a`   | System information     |
+| `uptime`     | System running time    |
+| `systemctl`  | Manage services        |
+| `journalctl` | View system logs       |
+| `visudo`     | Safely edit sudoers    |
+| `history`    | Command history        |
+
+## Day 1 – Interview Preparation Checklist
+
+- [ ] Linux fundamentals
+- [ ] Basic Linux commands
+- [ ] Disk and memory management
+- [ ] Process management
+- [ ] File permissions and ownership
+- [ ] User and sudoers management
+- [ ] Service management
+- [ ] Linux logs and troubleshooting
+- [ ] Senior-level scenario questions
+
+**Interview tip:** Senior-level questions mein sirf command batana enough nahi hota. Interviewer ko aapka troubleshooting approach, verification steps, security awareness aur root-cause analysis bhi samajhna hota hai.

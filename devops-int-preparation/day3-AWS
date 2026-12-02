@@ -1,0 +1,425 @@
+# Day 3 – AWS Fundamentals
+## Complete DevOps Interview Questions & Answers
+# Section 1: AWS Fundamentals
+
+### 1. What is AWS?
+AWS stands for Amazon Web Services. It is a cloud computing platform that provides services such as computing, storage, networking, databases and security over the internet.
+
+### 2. What is Cloud Computing?
+Cloud computing means using computing resources such as servers, storage and databases over the internet instead of maintaining physical infrastructure.
+
+### 3. What are the benefits of AWS?
+- Scalability
+- High availability
+- Pay-as-you-go pricing
+- Security
+- Flexibility
+- Global infrastructure
+
+### 4. What are the different cloud service models?
+- IaaS: Infrastructure as a Service.
+- PaaS: Platform as a Service.
+- SaaS: Software as a Service.
+
+### 5. What is the difference between Public Cloud, Private Cloud and Hybrid Cloud?
+- Public Cloud: Infrastructure shared across customers, such as AWS.
+- Private Cloud: Cloud infrastructure dedicated to one organization.
+- Hybrid Cloud: Combination of public and private cloud environments.
+
+### 6. What is an AWS Region?
+A Region is a geographical area where AWS has multiple Availability Zones.
+
+### 7. What is an Availability Zone?
+An Availability Zone (AZ) is one or more physically separate data centers within an AWS Region, designed for fault isolation.
+
+### 8. What is the difference between Region and Availability Zone?
+- Region: A geographical location.
+- Availability Zone: An isolated location within a Region.
+
+### 9. What is an Edge Location?
+An Edge Location is a site used by services such as Amazon CloudFront to deliver content closer to users.
+
+### 10. What is the AWS Shared Responsibility Model?
+AWS and the customer share security responsibilities.
+- AWS: Security of the cloud, including physical infrastructure and underlying facilities.
+- Customer: Security in the cloud, including data, access permissions and workload configuration.
+
+---
+
+# Section 2: EC2 – Elastic Compute Cloud
+
+### 11. What is EC2?
+Amazon EC2 stands for Elastic Compute Cloud. It provides virtual servers in the AWS cloud to run applications and workloads.
+
+### 12. What is an EC2 Instance?
+An EC2 instance is a virtual machine running in AWS.
+
+### 13. What is an AMI?
+AMI stands for Amazon Machine Image. It is a template used to launch EC2 instances with an operating system and required configuration.
+
+### 14. What is an Instance Type?
+An instance type defines the compute resources available to an EC2 instance, such as CPU, memory and networking capacity.
+
+### 15. What is a Key Pair?
+A key pair is used to securely connect to an EC2 instance.
+It consists of:
+- Public key: Stored by AWS on the instance.
+- Private key: Kept securely by the user.
+
+### 16. What is the difference between Stop and Terminate in EC2?
+- Stop: Shuts down an instance while retaining its EBS-backed root volume. The instance can be started again.
+- Terminate: Permanently deletes the instance. Its root volume may be deleted depending on the DeleteOnTermination setting.
+
+### 17. What is an EBS Volume?
+EBS stands for Elastic Block Store. It provides persistent block storage that can be attached to EC2 instances.
+
+### 18. What is the difference between EBS and Instance Store?
+- EBS: Persistent block storage; data generally remains after an instance stops.
+- Instance Store: Temporary storage tied to the host; data can be lost when the instance stops or terminates.
+
+### 19. What is an Elastic IP?
+An Elastic IP is a static public IPv4 address that can be associated with an AWS resource such as an EC2 instance.
+
+### 20. What is EC2 User Data?
+User Data allows you to run startup scripts or commands when launching an EC2 instance, commonly for initial configuration and software installation.
+
+---
+
+# Section 3: S3 – Simple Storage Service
+
+### 21. What is Amazon S3?
+Amazon S3 is an object storage service used to store and retrieve data such as files, images, backups and logs.
+
+### 22. What is an S3 Bucket?
+A bucket is a container used to store objects in Amazon S3.
+
+### 23. What is an S3 Object?
+An object is the actual data stored in an S3 bucket, along with metadata and a unique key.
+
+### 24. What is S3 Versioning?
+Versioning keeps multiple versions of an object in a bucket. It helps recover accidentally deleted or overwritten objects.
+
+### 25. What is S3 Lifecycle Policy?
+A lifecycle policy automatically transitions or expires objects based on configured rules.
+
+### 26. What are S3 Storage Classes?
+S3 storage classes provide different storage options based on access frequency and cost.
+Examples:
+- S3 Standard
+- S3 Standard-IA
+- S3 One Zone-IA
+- S3 Glacier Flexible Retrieval
+- S3 Glacier Deep Archive
+
+### 27. What is the difference between EBS and S3?
+- EBS: Block storage generally attached to EC2 instances.
+- S3: Object storage accessed through APIs and supported interfaces.
+
+### 28. What is S3 Bucket Policy?
+A bucket policy is a resource-based JSON policy used to control access to an S3 bucket and its objects.
+
+### 29. What is the difference between S3 Bucket Policy and IAM Policy?
+- Bucket Policy: Attached to an S3 bucket.
+- IAM Policy: Attached to IAM users, groups or roles.
+
+### 30. How can you secure an S3 bucket?
+- Enable Block Public Access where appropriate.
+- Use IAM policies and bucket policies.
+- Enable encryption.
+- Enable versioning when required.
+- Use least-privilege permissions.
+- Monitor access and activity.
+
+---
+
+# Section 4: IAM – Identity and Access Management
+
+### 31. What is IAM?
+IAM stands for Identity and Access Management. It controls who can access AWS resources and what actions they can perform.
+
+### 32. What is an IAM User?
+An IAM user is an identity created for a person or application that needs access to AWS resources.
+
+### 33. What is an IAM Group?
+An IAM group is a collection of IAM users. Permissions can be assigned to the group and inherited by its members.
+
+### 34. What is an IAM Role?
+An IAM role is an identity with permissions that can be assumed by trusted users, AWS services or applications to obtain temporary credentials.
+
+### 35. What is an IAM Policy?
+An IAM policy is a JSON document that defines permissions, including allowed or denied actions on AWS resources.
+
+### 36. What is the difference between IAM User and IAM Role?
+- IAM User: A long-term identity with credentials.
+- IAM Role: Provides temporary credentials when assumed by an authorized identity or service.
+
+### 37. What is the Principle of Least Privilege?
+It means providing only the minimum permissions required to perform a task.
+
+### 38. What is MFA in AWS?
+MFA stands for Multi-Factor Authentication. It adds an extra authentication factor to help protect AWS accounts.
+
+### 39. Why should we avoid using the Root User for daily tasks?
+The root user has extensive permissions. Using it regularly increases security risk. We should use IAM identities with appropriate permissions instead.
+
+---
+
+# Section 5: VPC – Virtual Private Cloud
+
+### 40. What is VPC?
+VPC stands for Virtual Private Cloud. It is a logically isolated virtual network in AWS where we can launch resources.
+
+### 41. What is a Subnet?
+A subnet is a range of IP addresses within a VPC. It can be associated with a specific Availability Zone.
+
+### 42. What is the difference between Public and Private Subnet?
+- Public Subnet: Has a route to an Internet Gateway for internet connectivity.
+- Private Subnet: Does not have a direct route to an Internet Gateway for direct internet access.
+
+### 43. What is an Internet Gateway?
+An Internet Gateway enables communication between a VPC and the internet when routes and security rules permit it.
+
+### 44. What is a NAT Gateway?
+A NAT Gateway allows resources in a private subnet to initiate outbound internet connectivity without accepting unsolicited inbound connections from the internet.
+
+### 45. What is a Route Table?
+A route table contains rules that determine where network traffic is directed.
+
+### 46. What is a Security Group?
+A Security Group is a virtual firewall associated with network interfaces of resources such as EC2 instances.
+
+It is stateful and supports allow rules.
+
+### 47. What is a Network ACL?
+A Network ACL is a stateless firewall associated with a subnet. It supports allow and deny rules.
+
+### 48. What is the difference between Security Group and NACL?
+- Security Group: Instance/network-interface level, stateful, allow rules only.
+- NACL: Subnet level, stateless, allow and deny rules.
+
+### 49. What is a Public IP and Private IP?
+- Public IP: Used for communication over the public internet.
+- Private IP: Used for communication within private networks.
+
+### 50. What is VPC Peering?
+VPC Peering connects two VPCs so resources can communicate using private IP addresses, subject to routing and security configuration.
+
+### 51. What is a VPC Endpoint?
+A VPC Endpoint enables private connectivity from a VPC to supported AWS services without requiring an Internet Gateway or NAT Gateway for that service traffic.
+
+---
+
+# Section 6: Load Balancer and Auto Scaling
+
+### 52. What is a Load Balancer?
+A Load Balancer distributes incoming application traffic across multiple targets to improve availability and scalability.
+
+### 53. What is an Application Load Balancer?
+An Application Load Balancer (ALB) operates at Layer 7 and routes HTTP/HTTPS traffic based on rules such as hostnames and paths.
+
+### 54. What is a Network Load Balancer?
+A Network Load Balancer (NLB) operates at Layer 4 and handles TCP, UDP and TLS traffic.
+
+### 55. What is Auto Scaling?
+Auto Scaling automatically adjusts the number of EC2 instances based on configured policies and demand.
+
+### 56. What is an Auto Scaling Group?
+An Auto Scaling Group manages a group of EC2 instances and maintains the desired capacity according to configured settings.
+
+### 57. What is the difference between Load Balancer and Auto Scaling?
+- Load Balancer: Distributes incoming traffic.
+- Auto Scaling: Adjusts the number of instances based on demand and policies.
+
+---
+
+# Section 7: Monitoring and Security
+
+### 58. What is Amazon CloudWatch?
+CloudWatch is an AWS monitoring and observability service used to collect metrics, logs and events, and create alarms.
+
+### 59. What is a CloudWatch Alarm?
+A CloudWatch Alarm monitors a metric against a defined threshold and can trigger configured actions when the alarm changes state.
+
+### 60. What is AWS CloudTrail?
+CloudTrail records account activity and API events, helping with auditing, governance and security investigations.
+
+### 61. What is the difference between CloudWatch and CloudTrail?
+- CloudWatch: Monitoring metrics, logs and alarms.
+- CloudTrail: Records AWS account activity and API calls.
+
+### 62. What is AWS SNS?
+SNS stands for Simple Notification Service. It sends notifications to subscribers through supported delivery methods such as email, SMS or endpoints.
+
+### 63. What is AWS KMS?
+KMS stands for Key Management Service. It helps create and manage cryptographic keys used for encryption.
+
+---
+
+# Section 8: Senior-Level Scenario-Based Questions
+
+### 64. Your EC2 instance is not reachable through SSH. How will you troubleshoot?
+I will check:
+1. Whether the instance is running.
+2. Whether it has the correct public IP or private connectivity.
+3. Security Group inbound rule for TCP port 22.
+4. Network ACL rules.
+5. Route table and Internet Gateway configuration, if using public connectivity.
+6. Whether the SSH service is running.
+7. Whether the correct private key and username are used.
+Then I will test the connection again.
+
+### 65. Your EC2 instance CPU usage is 100%. What will you do?
+I will check CPU metrics in CloudWatch and inspect processes using `top` or `ps`.
+Then I will identify the resource-heavy process, review application logs and investigate the root cause. If required, I will scale the instance or adjust Auto Scaling capacity.
+
+### 66. Your application is not accessible from the internet. How will you troubleshoot?
+I will check:
+- EC2 instance state.
+- Public IP or DNS.
+- Security Group inbound rules.
+- NACL rules.
+- Route table.
+- Internet Gateway.
+- Application service and listening port.
+- Application logs.
+After resolving the issue, I will test application accessibility again.
+
+### 67. Your private EC2 instance needs internet access to download updates. What will you do?
+I will configure a NAT Gateway in a public subnet and update the private subnet route table to send internet-bound traffic through the NAT Gateway.
+I will also verify the NAT Gateway connectivity and security configuration.
+
+### 68. Your S3 bucket is accidentally public. What will you do?
+I will immediately review and restrict public access using S3 Block Public Access settings and bucket policies.
+Then I will review IAM permissions,inspect access logs or CloudTrail events where available, and investigate whether any data was exposed.
+
+### 69. An EC2 instance is terminated accidentally. How can you recover the application?
+I will check whether the application data is available in EBS snapshots, AMIs, S3 backups or other backup systems.
+I will launch a replacement instance from an appropriate AMI or backup, restore the data and verify the application.
+
+### 70. Your application receives high traffic. How will you handle it?
+I will use an Application Load Balancer to distribute traffic across multiple EC2 instances.
+I will configure an Auto Scaling Group to increase or decrease instance capacity based on demand and monitor performance through CloudWatch.
+
+### 71. One Availability Zone goes down. How can your application remain available?
+I will deploy application instances across multiple Availability Zones using a Load Balancer and an Auto Scaling Group configured for multiple AZs.
+I will ensure that the required data and dependencies also support the availability design.
+
+### 72. A developer needs access to an S3 bucket. How will you provide secure access?
+I will create or use an appropriate IAM role or identity and attach a least-privilege policy that grants access only to the required bucket and actions.
+I will avoid giving broad administrative permissions.
+
+### 73. An EC2 instance cannot access an S3 bucket. What will you check?
+I will check:
+Whether the EC2 instance has an appropriate IAM role.
+Whether the IAM policy permits the required S3 actions.
+Whether the bucket policy allows access.
+Whether the bucket and object names are correct.
+Whether network connectivity to S3 is available.
+
+### 74. How will you monitor EC2 instances?
+I will use CloudWatch metrics such as CPU utilization, network activity and status checks.
+I can install and configure the CloudWatch Agent for additional operating system metrics and logs, and create alarms for important thresholds.
+
+### 75. How will you secure an AWS environment?
+I will:
+Use IAM least-privilege permissions.
+Enable MFA.
+Avoid using root for routine tasks.
+Restrict Security Group and NACL rules.
+Encrypt data at rest and in transit.
+Enable CloudTrail and monitoring.
+Secure backups and regularly review access.
+
+
+### Section 9: Important AWS Services – Quick Revision
+AWS Service
+Purpose
+EC2
+Virtual servers
+S3
+Object storage
+EBS
+Block storage
+IAM
+Identity and access management
+VPC
+Virtual private network
+Subnet
+IP address range within VPC
+Internet Gateway
+Internet connectivity for VPC
+NAT Gateway
+Outbound internet access for private subnet
+Security Group
+Stateful firewall
+NACL
+Stateless subnet firewall
+ALB
+Layer 7 load balancing
+NLB
+Layer 4 load balancing
+Auto Scaling
+Adjust EC2 capacity
+CloudWatch
+Monitoring and alarms
+CloudTrail
+API activity auditing
+SNS
+Notifications
+KMS
+Encryption key management
+
+### Day 3 – Final Interview Preparation Checklist
+
+AWS Fundamentals
+Cloud Computing
+Regions and Availability Zones
+Shared Responsibility Model
+EC2
+EC2 and AMI
+Instance Types
+Key Pairs
+EBS and Instance Store
+User Data
+S3
+Buckets and Objects
+Versioning
+Lifecycle Policies
+Storage Classes
+Bucket Security
+IAM
+Users, Groups and Roles
+IAM Policies
+MFA
+Least Privilege
+VPC
+VPC and Subnets
+Public and Private Subnets
+Internet Gateway
+NAT Gateway
+Route Tables
+Security Groups and NACLs
+Advanced Basics
+Load Balancer
+Auto Scaling
+CloudWatch
+CloudTrail
+SNS and KMS
+
+### Scenario Practice
+EC2 SSH troubleshooting
+High CPU usage
+Application inaccessible
+Private instance internet access
+S3 public access incident
+Multi-AZ availability
+IAM access troubleshooting
+
+### Interview Answer Strategy
+For every AWS scenario, explain your answer in this order:
+Identify the issue.
+Check the relevant AWS service and configuration.
+Find the root cause.
+Apply the fix.
+Verify the result.
+Explain how to prevent the issue in future.
